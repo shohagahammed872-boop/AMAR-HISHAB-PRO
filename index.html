@@ -788,6 +788,14 @@ $("restoreFile").addEventListener("change",async()=>{
   await restoreCollection("transactions",data.transactions,t=>(["income","expense"].includes(t.type)&&Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&!!t.date)||t.type==="_budget"&&!!t.month&&Number.isFinite(Number(t.amount)));
   await restoreCollection("moneyLedger",data.moneyLedger,m=>["received","withdraw","cashExpense","bankExpense","openingBank","openingCash"].includes(m.type)&&Number.isFinite(Number(m.amount))&&Number(m.amount)>0&&!!m.date);
   await restoreCollection("accountLedger",data.accountLedger,e=>["deposit","expense","transfer"].includes(e.kind)&&Number.isFinite(Number(e.amount))&&Number(e.amount)>0&&!!e.date);
+  if(data.budgets&&typeof data.budgets==="object"&&!Array.isArray(data.budgets)){
+   for(const [month,amount] of Object.entries(data.budgets)){
+    if(!/^\\d{4}-\\d{2}$/.test(month)||!Number.isFinite(Number(amount))||Number(amount)<=0){skipped++;continue}
+    const ref=doc(db,"users",currentUser.uid,"transactions","__budget_"+month),existing=await getDoc(ref);
+    if(existing.exists()){skipped++;continue}
+    await setDoc(ref,{type:"_budget",month,amount:Number(amount),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});added++;
+   }
+  }
   if(data.profile&&typeof data.profile==="object")localStorage.setItem("ahp-profile-"+currentUser.uid,JSON.stringify(data.profile));
   const p=data.preferences;if(p&&typeof p==="object"){
    if(["light","dark","system"].includes(p.theme))localStorage.setItem("ahp-theme",p.theme);
