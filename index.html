@@ -59,7 +59,9 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
  <div class="brand-mark">A</div><h1>💚 AMAR-HISHAB PRO</h1>
  <p>আপনার ব্যক্তিগত আয়-ব্যয়ের হিসাব এখন আরও সহজ, সুন্দর ও নিরাপদ।</p>
  <button id="loginBtn" class="primary-btn full">🌐 Google দিয়ে Login করুন</button>
- <div id="loginStatus">আপনার Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</div>
+ <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:#91a097;font-size:11px"><span style="height:1px;background:#e5ede8;flex:1"></span>অথবা<span style="height:1px;background:#e5ede8;flex:1"></span></div>
+ <button id="guestBtn" class="soft-btn full" type="button">👤 Guest Mode — Gmail ছাড়াই ব্যবহার করুন</button>
+ <div id="loginStatus">Guest Mode-এ Gmail বা পাসওয়ার্ড লাগবে না। Guest হিসাব এই ডিভাইসের অ্যাকাউন্টে সংরক্ষিত হবে; অন্য ডিভাইসে নিজে থেকে দেখা যাবে না।</div>
 </section>
 
 <div id="appShell" class="hidden">
@@ -221,7 +223,7 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInAnonymously,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp,updateDoc,deleteDoc,doc,setDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",authDomain:"amar-hishab-9fa19.firebaseapp.com",projectId:"amar-hishab-9fa19",storageBucket:"amar-hishab-9fa19.firebasestorage.app",messagingSenderId:"552761035244",appId:"1:552761035244:web:f2d0fcdc00b2c7e94d58c9"};
@@ -265,8 +267,9 @@ $("soundEnabled").addEventListener("change",e=>{soundPrefs.enabled=e.target.chec
 $("soundVolume").addEventListener("input",e=>{soundPrefs.volume=Number(e.target.value);localStorage.setItem("ahp-sound-volume",String(soundPrefs.volume));syncSoundUI()});
 $("testSound").addEventListener("click",()=>playSound("login"));syncSoundUI();
 
-$("loginBtn").addEventListener("click",async()=>{$("loginBtn").disabled=true;$("loginStatus").textContent="Google Login হচ্ছে...";try{await signInWithPopup(auth,provider)}catch(e){console.error(e);$("loginStatus").textContent="Login সমস্যা: "+e.message}finally{$("loginBtn").disabled=false}});
-onAuthStateChanged(auth,user=>{const wasLoggedIn=!!currentUser;currentUser=user;cloudBudgets={};setSyncStatus(user?"syncing":"offline");$("loginBox").classList.toggle("hidden",!!user);$("appShell").classList.toggle("hidden",!user);$("bottomNav").style.display=user?"":"none";if(unsubscribe){unsubscribe();unsubscribe=null}if(moneyUnsubscribe){moneyUnsubscribe();moneyUnsubscribe=null}if(user){const profile=getProfile();$("welcome").textContent="স্বাগতম, "+profile.name+" 👋";$("sidebarName").textContent=profile.name;$("sidebarEmail").textContent=user.email||"";$("sidebarPhoto").src=profile.photo||user.photoURL||"https://www.gravatar.com/avatar/?d=mp&s=80";$("userEmail")?.textContent||null;loadTransactions(user.uid);loadMoneyLedger(user.uid);if(!wasLoggedIn)playSound("login")}});
+$("loginBtn").addEventListener("click",async()=>{$("loginBtn").disabled=true;$("guestBtn").disabled=true;$("loginStatus").textContent="Google Login হচ্ছে...";try{await signInWithPopup(auth,provider)}catch(e){console.error(e);$("loginStatus").textContent="Login সমস্যা: "+e.message}finally{$("loginBtn").disabled=false;$("guestBtn").disabled=false}});
+$("guestBtn").addEventListener("click",async()=>{$("guestBtn").disabled=true;$("loginBtn").disabled=true;$("loginStatus").textContent="Guest Mode চালু হচ্ছে...";try{await signInAnonymously(auth)}catch(e){console.error(e);$("loginStatus").textContent=e.code==="auth/operation-not-allowed"?"Guest Mode চালু করতে Firebase Console-এ Authentication → Sign-in method → Anonymous Enable করতে হবে।":"Guest Mode চালু হয়নি: "+e.message}finally{$("guestBtn").disabled=false;$("loginBtn").disabled=false}});
+onAuthStateChanged(auth,user=>{const wasLoggedIn=!!currentUser;currentUser=user;cloudBudgets={};setSyncStatus(user?"syncing":"offline");$("loginBox").classList.toggle("hidden",!!user);$("appShell").classList.toggle("hidden",!user);$("bottomNav").style.display=user?"":"none";if(unsubscribe){unsubscribe();unsubscribe=null}if(moneyUnsubscribe){moneyUnsubscribe();moneyUnsubscribe=null}if(user){const profile=getProfile(),guest=!!user.isAnonymous,name=profile.name||user.displayName||(guest?"Guest ব্যবহারকারী":"ব্যবহারকারী");$("welcome").textContent="স্বাগতম, "+name+" 👋";$("sidebarName").textContent=name;$("sidebarEmail").textContent=guest?"Guest Mode · এই ডিভাইস":"Google Account · "+(user.email||"");$("sidebarPhoto").src=profile.photo||user.photoURL||"https://www.gravatar.com/avatar/?d=mp&s=80";$("logoutBtn").innerHTML=guest?'<span class="nav-icon">🚪</span> Guest Mode বন্ধ করুন':'<span class="nav-icon">🚪</span> Logout';$("syncIndicator").title=guest?"Guest হিসাব Google account ছাড়া তৈরি একটি আলাদা Firebase guest ID-তে সংরক্ষিত।":"আপনার হিসাব Google account-এর সঙ্গে sync হয়।";loadTransactions(user.uid);loadMoneyLedger(user.uid);if(!wasLoggedIn)playSound("login")}});
 $("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);playSound("logout")}catch(e){alert("Logout সমস্যা: "+e.message)}});
 
 function getProfile(){if(!currentUser)return{};try{return JSON.parse(localStorage.getItem("ahp-profile-"+currentUser.uid)||"{}")}catch(e){return{}}}
