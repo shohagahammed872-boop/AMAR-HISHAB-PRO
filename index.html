@@ -104,6 +104,7 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
  <label class="muted">তারিখ অনুযায়ী মাস ফিল্টার</label>
  <input id="filterMonth" type="month">
  <button id="clearFilters" class="secondary">ফিল্টার পরিষ্কার করুন</button>
+ <button id="exportCsv" class="secondary">⬇️ Excel রিপোর্ট ডাউনলোড</button>
  <h3 style="margin-top:20px">📋 সাম্প্রতিক হিসাব</h3>
  <div id="transactions"><div class="empty">হিসাব লোড হচ্ছে...</div></div>
 </section>
@@ -242,6 +243,29 @@ $("filterMonth").addEventListener("input",renderTransactions);
 $("reportMonth").addEventListener("input",renderMonthlyReport);
 $("clearFilters").addEventListener("click",()=>{
  $("searchInput").value="";$("filterMonth").value="";renderTransactions();
+});
+
+$("exportCsv").addEventListener("click",()=>{
+ if(!allTransactions.length){
+  alert("ডাউনলোড করার মতো কোনো হিসাব নেই।");
+  return;
+ }
+ const rows=[["ধরন","টাকার পরিমাণ","খাত","তারিখ","বিবরণ"]];
+ allTransactions.forEach(({data:t})=>{
+  rows.push([t.type==="income"?"আয়":"ব্যয়",t.amount,t.category,t.date,t.note||""]);
+ });
+ const csv="\uFEFF"+rows.map(row=>
+  row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
+ ).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="amar-hishab-report.csv";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
 $("transactions").addEventListener("click",async event=>{
