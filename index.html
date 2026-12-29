@@ -138,6 +138,7 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
    <section class="page" id="page-settings">
     <div class="welcome-row"><div><div class="welcome-title">Settings & Backup</div><div class="welcome-copy">সাউন্ড পছন্দ এবং হিসাবের ব্যাকআপ পরিচালনা করুন।</div></div></div>
     <div class="two-col">
+     <section class="card"><div class="card-head"><div><h3 class="card-title">🎨 Appearance</h3><div class="card-note">অ্যাপের রঙের ধরন নির্বাচন করুন</div></div></div><div class="field"><label for="themeSelect">Theme</label><select id="themeSelect"><option value="system">System Default</option><option value="light">Light Mode</option><option value="dark">Dark Mode</option></select></div><div class="status">আপনার পছন্দ এই ডিভাইসে সংরক্ষিত থাকবে।</div></section>
      <section class="card"><div class="card-head"><div><h3 class="card-title">🔊 সাউন্ড সেটিংস</h3><div class="card-note">অ্যাপের বিভিন্ন কাজের সাউন্ড নিয়ন্ত্রণ করুন</div></div></div>
       <div class="sound-row"><label for="soundEnabled">🔔 Sound চালু রাখুন</label><input id="soundEnabled" type="checkbox" checked></div>
       <div class="sound-row"><label for="soundVolume">🔉 Volume</label><input id="soundVolume" type="range" min="0" max="100" value="45"><strong id="volumeLabel">45%</strong></div>
@@ -167,7 +168,7 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
        <div class="field full-field"><label>বিবরণ (ঐচ্ছিক)</label><input id="moneyNote" type="text" maxlength="120" placeholder="যেমন: আব্বু বিকাশ/ব্যাংকে পাঠিয়েছেন"></div>
       </div>
       <div class="form-actions"><button id="saveMoney" class="primary-btn">💾 লেনদেন সংরক্ষণ করুন</button></div><div id="moneyStatus" class="status"></div>
-      <p class="card-note" style="margin-top:14px">নিয়ম: আব্বুর পাঠানো টাকা ব্যাংকে যোগ হবে। উত্তোলনে ব্যাংক কমে হাতে বাড়বে। হাতে খরচ করলে শুধু হাতের টাকা কমবে।</p>
+      <p class="card-note" style="margin-top:14px">নিয়ম: টাকা জমা ব্যাংকে যোগ হবে। উত্তোলনে ব্যাংক কমে হাতে বাড়বে। হাতে খরচ করলে শুধু হাতের টাকা কমবে।</p>
      </section>
      <section class="card"><div class="card-head"><div><h3 class="card-title">📌 ব্যালেন্সের হিসাব</h3><div class="card-note">কীভাবে টাকা হিসাব হচ্ছে</div></div></div>
       <div class="transaction-item"><div class="transaction-left"><div class="transaction-icon">📥</div><div class="transaction-info"><strong>আব্বুর পাঠানো টাকা</strong><small>ব্যাংকে জমা হিসেবে যোগ</small></div></div></div>
