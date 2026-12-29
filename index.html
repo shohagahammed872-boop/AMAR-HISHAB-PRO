@@ -5,52 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07140e">
 <title>AMAR-HISHAB PRO</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#07140e;color:#f4fff8;
- font-family:Arial,sans-serif;padding:18px;
-}
+body{margin:0;background:#07140e;color:#f4fff8;font-family:Arial,sans-serif;padding:18px}
 .container{max-width:650px;margin:auto}
 header{padding:18px 4px 22px;border-bottom:1px solid #254b36}
 .logo{font-size:25px;font-weight:800;color:#46e69a}
 .subtitle{color:#91aa9b;font-size:13px;margin-top:7px}
-.card{
- background:#102319;border:1px solid #254b36;
- border-radius:18px;padding:18px;margin:17px 0;
-}
+.card{background:#102319;border:1px solid #254b36;border-radius:18px;padding:18px;margin:17px 0}
 h2,h3{margin-top:0}
 .muted{color:#91aa9b;font-size:13px}
-input,select{
- width:100%;padding:14px;margin:8px 0;
- background:#08180f;border:1px solid #315540;
- border-radius:11px;color:white;font-size:15px;
-}
-button{
- width:100%;padding:14px;margin-top:10px;
- background:#19a96a;color:white;border:0;
- border-radius:11px;font-size:15px;font-weight:bold;
- cursor:pointer;
-}
+input,select{width:100%;padding:14px;margin:8px 0;background:#08180f;border:1px solid #315540;border-radius:11px;color:white;font-size:15px}
+button{width:100%;padding:14px;margin-top:10px;background:#19a96a;color:white;border:0;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 .secondary{background:#254535}
 .danger{background:#9b3030}
 .smallbtn{width:auto;padding:8px 12px;font-size:12px;margin:8px 4px 0 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{
- background:#102b1d;padding:17px;border-radius:15px;
- border:1px solid #254b36;
-}
+.stat{background:#102b1d;padding:17px;border-radius:15px;border:1px solid #254b36}
 .stat small{color:#a4c4b1}
 .stat strong{display:block;font-size:21px;margin-top:10px}
 .green{color:#48e39a}
 .red{color:#ff8585}
 .balance{border-color:#278b59}
-.item{
- padding:14px 0;border-bottom:1px solid #294b36;
- display:flex;justify-content:space-between;gap:10px;
-}
+.item{padding:14px 0;border-bottom:1px solid #294b36;display:flex;justify-content:space-between;gap:10px}
 .item:last-child{border:0}
 .item strong{font-size:14px}
 .item small{display:block;color:#9bb6a5;margin-top:6px}
@@ -62,10 +40,8 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
 .actions{display:flex;gap:5px;flex-wrap:wrap}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
  <div class="logo">AMAR-HISHAB PRO</div>
  <div class="subtitle">Your Smart Personal Finance Manager</div>
@@ -79,7 +55,6 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
 </section>
 
 <main id="app" class="hidden">
-
 <section class="card">
  <div id="welcome">আমার হিসাব</div>
  <div class="muted" id="userEmail"></div>
@@ -87,75 +62,61 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
 </section>
 
 <section class="stats">
- <div class="stat">
-  <small>মোট আয়</small>
-  <strong class="green" id="income">৳ ০</strong>
- </div>
- <div class="stat">
-  <small>মোট ব্যয়</small>
-  <strong class="red" id="expense">৳ ০</strong>
- </div>
+ <div class="stat"><small>মোট আয়</small><strong class="green" id="income">৳ ০</strong></div>
+ <div class="stat"><small>মোট ব্যয়</small><strong class="red" id="expense">৳ ০</strong></div>
 </section>
-
 <section class="card balance">
  <small class="muted">বর্তমান ব্যালেন্স</small>
  <h2 class="green" id="balance">৳ ০</h2>
 </section>
 
+<section class="card">
+ <h3>📊 মাসিক রিপোর্ট</h3>
+ <label class="muted">মাস নির্বাচন করুন</label>
+ <input id="reportMonth" type="month">
+ <div class="stats">
+  <div class="stat"><small>এই মাসের আয়</small><strong class="green" id="monthIncome">৳ ০</strong></div>
+  <div class="stat"><small>এই মাসের ব্যয়</small><strong class="red" id="monthExpense">৳ ০</strong></div>
+ </div>
+ <p class="muted">মাসের অবশিষ্ট: <strong id="monthBalance" class="green">৳ ০</strong></p>
+</section>
+
 <section class="card" id="formCard">
  <h3 id="formTitle">➕ নতুন হিসাব যোগ করুন</h3>
-
  <label class="muted">হিসাবের ধরন</label>
- <select id="type">
-  <option value="income">আয়</option>
-  <option value="expense">ব্যয়</option>
- </select>
-
+ <select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select>
  <label class="muted">টাকার পরিমাণ</label>
  <input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন: ৫০০">
-
  <label class="muted">খাতের নাম</label>
  <input id="category" type="text" placeholder="যেমন: ব্যবসা, বাজার, বেতন">
-
  <label class="muted">তারিখ</label>
  <input id="date" type="date">
-
  <label class="muted">বিস্তারিত</label>
  <input id="note" type="text" placeholder="বিস্তারিত লিখুন (ঐচ্ছিক)">
-
  <button id="saveBtn">হিসাব সংরক্ষণ করুন</button>
  <button id="cancelEditBtn" class="secondary hidden">পরিবর্তন বাতিল করুন</button>
  <div class="status" id="saveStatus"></div>
 </section>
 
 <section class="card">
- <h3>📋 সাম্প্রতিক হিসাব</h3>
- <div id="transactions">
-  <div class="empty">হিসাব লোড হচ্ছে...</div>
- </div>
+ <h3>🔎 হিসাব খুঁজুন</h3>
+ <input id="searchInput" type="search" placeholder="খাত, বিবরণ বা তারিখ লিখুন">
+ <label class="muted">তারিখ অনুযায়ী মাস ফিল্টার</label>
+ <input id="filterMonth" type="month">
+ <button id="clearFilters" class="secondary">ফিল্টার পরিষ্কার করুন</button>
+ <h3 style="margin-top:20px">📋 সাম্প্রতিক হিসাব</h3>
+ <div id="transactions"><div class="empty">হিসাব লোড হচ্ছে...</div></div>
 </section>
-
 </main>
-
 <footer>AMAR-HISHAB PRO © 2026</footer>
 </div>
 
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp,updateDoc,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-
-import {
- getAuth,GoogleAuthProvider,signInWithPopup,
- onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
- getFirestore,collection,addDoc,query,orderBy,
- onSnapshot,serverTimestamp,updateDoc,deleteDoc,doc
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
+const firebaseConfig={
  apiKey:"AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",
  authDomain:"amar-hishab-9fa19.firebaseapp.com",
  projectId:"amar-hishab-9fa19",
@@ -163,273 +124,182 @@ const firebaseConfig = {
  messagingSenderId:"552761035244",
  appId:"1:552761035244:web:f2d0fcdc00b2c7e94d58c9"
 };
-
-const firebaseApp=initializeApp(firebaseConfig);
-const auth=getAuth(firebaseApp);
-const db=getFirestore(firebaseApp);
-
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
 const provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 auth.useDeviceLanguage();
-
 const $=id=>document.getElementById(id);
-
-let currentUser=null;
-let unsubscribe=null;
-let editingId=null;
-let transactionCache={};
+let currentUser=null,unsubscribe=null,editingId=null;
+let transactionCache={},allTransactions=[];
 
 function today(){
  const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000)
- .toISOString().slice(0,10);
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 }
-
-$("date").value=today();
-
 function money(value){
- return "৳ "+Number(value).toLocaleString("en-IN",{
-  maximumFractionDigits:2
- });
+ return "৳ "+Number(value).toLocaleString("en-IN",{maximumFractionDigits:2});
 }
-
 function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+$("date").value=today();
+$("reportMonth").value=today().slice(0,7);
 
-// GOOGLE LOGIN
 $("loginBtn").addEventListener("click",async()=>{
  $("loginBtn").disabled=true;
  $("loginStatus").textContent="Google Login হচ্ছে...";
-
- try{
-  await signInWithPopup(auth,provider);
- }catch(error){
-  console.error(error);
-  $("loginStatus").textContent="Login সমস্যা: "+error.message;
- }finally{
-  $("loginBtn").disabled=false;
- }
+ try{await signInWithPopup(auth,provider);}
+ catch(error){console.error(error);$("loginStatus").textContent="Login সমস্যা: "+error.message;}
+ finally{$("loginBtn").disabled=false;}
 });
 
-// AUTHENTICATION
 onAuthStateChanged(auth,user=>{
  currentUser=user;
-
  $("loginBox").classList.toggle("hidden",!!user);
  $("app").classList.toggle("hidden",!user);
-
- if(unsubscribe){
-  unsubscribe();
-  unsubscribe=null;
- }
-
+ if(unsubscribe){unsubscribe();unsubscribe=null;}
  if(user){
   $("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");
   $("userEmail").textContent=user.email||"";
   loadTransactions(user.uid);
  }
 });
-
-// LOGOUT
 $("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
- }catch(error){
-  alert(error.message);
- }
+ try{await signOut(auth);}catch(error){alert("Logout সমস্যা: "+error.message);}
 });
 
-// LOAD TRANSACTIONS
-function loadTransactions(uid){
+function renderMonthlyReport(){
+ const month=$("reportMonth").value;
+ let income=0,expense=0;
+ allTransactions.forEach(({data:t})=>{
+  if(!month||!String(t.date||"").startsWith(month))return;
+  const amount=Number(t.amount)||0;
+  if(t.type==="income")income+=amount;
+  else if(t.type==="expense")expense+=amount;
+ });
+ $("monthIncome").textContent=money(income);
+ $("monthExpense").textContent=money(expense);
+ $("monthBalance").textContent=money(income-expense);
+}
 
+function renderTransactions(){
+ const month=$("filterMonth").value;
+ const search=$("searchInput").value.trim().toLowerCase();
+ const filtered=allTransactions.filter(({data:t})=>{
+  const monthMatch=!month||String(t.date||"").startsWith(month);
+  const searchable=[t.category,t.note,t.date,t.type].join(" ").toLowerCase();
+  return monthMatch&&searchable.includes(search);
+ });
+ let html="";
+ filtered.forEach(({id,data:t})=>{
+  const amount=Number(t.amount)||0;
+  const isIncome=t.type==="income";
+  html+=`
+  <div class="item">
+   <div>
+    <strong>${escapeHTML(isIncome?"আয়":"ব্যয়")} — ${escapeHTML(t.category)}</strong>
+    <small>${escapeHTML(t.date)}</small>
+    <small>${escapeHTML(t.note)}</small>
+    <div class="actions">
+     <button class="smallbtn secondary" data-edit="${id}">✏️ Edit</button>
+     <button class="smallbtn danger" data-delete="${id}">🗑️ Delete</button>
+    </div>
+   </div>
+   <div class="amount ${isIncome?"green":"red"}">${isIncome?"+":"-"}${money(amount)}</div>
+  </div>`;
+ });
+ $("transactions").innerHTML=html||'<div class="empty">এই ফিল্টারে কোনো হিসাব পাওয়া যায়নি।</div>';
+}
+
+function loadTransactions(uid){
  const ref=collection(db,"users",uid,"transactions");
  const q=query(ref,orderBy("createdAt","desc"));
-
  unsubscribe=onSnapshot(q,snapshot=>{
-
-  let totalIncome=0;
-  let totalExpense=0;
-  let html="";
-
-  transactionCache={};
-
+  let totalIncome=0,totalExpense=0;
+  transactionCache={};allTransactions=[];
   snapshot.forEach(item=>{
-
    const t=item.data();
-   const id=item.id;
-   transactionCache[id]=t;
-
+   transactionCache[item.id]=t;
+   allTransactions.push({id:item.id,data:t});
    const amount=Number(t.amount)||0;
-
-   if(t.type==="income") totalIncome+=amount;
-   else totalExpense+=amount;
-
-   const isIncome=t.type==="income";
-   const label=isIncome?"আয়":"ব্যয়";
-   const symbol=isIncome?"+":"-";
-   const color=isIncome?"green":"red";
-
-   html+=`
-   <div class="item">
-    <div>
-     <strong>${escapeHTML(label)} — ${escapeHTML(t.category)}</strong>
-     <small>${escapeHTML(t.date)}</small>
-     <small>${escapeHTML(t.note)}</small>
-
-     <div class="actions">
-      <button class="smallbtn secondary" data-edit="${id}">
-       ✏️ Edit
-      </button>
-      <button class="smallbtn danger" data-delete="${id}">
-       🗑️ Delete
-      </button>
-     </div>
-    </div>
-
-    <div class="amount ${color}">
-     ${symbol}${money(amount)}
-    </div>
-   </div>`;
+   if(t.type==="income")totalIncome+=amount;
+   else if(t.type==="expense")totalExpense+=amount;
   });
-
   $("income").textContent=money(totalIncome);
   $("expense").textContent=money(totalExpense);
   $("balance").textContent=money(totalIncome-totalExpense);
-
-  $("transactions").innerHTML=html||
-   '<div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</div>';
-
+  renderMonthlyReport();
+  renderTransactions();
  },error=>{
   console.error(error);
-  $("transactions").innerHTML=
-   '<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(error.message)+'</div>';
+  $("transactions").innerHTML='<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(error.message)+'</div>';
  });
 }
+$("searchInput").addEventListener("input",renderTransactions);
+$("filterMonth").addEventListener("input",renderTransactions);
+$("reportMonth").addEventListener("input",renderMonthlyReport);
+$("clearFilters").addEventListener("click",()=>{
+ $("searchInput").value="";$("filterMonth").value="";renderTransactions();
+});
 
-// EDIT AND DELETE BUTTONS
 $("transactions").addEventListener("click",async event=>{
-
  const editButton=event.target.closest("[data-edit]");
  const deleteButton=event.target.closest("[data-delete]");
-
  if(editButton){
-  const id=editButton.dataset.edit;
-  const t=transactionCache[id];
-
+  const id=editButton.dataset.edit,t=transactionCache[id];
   if(!t)return;
-
   editingId=id;
-
-  $("type").value=t.type;
-  $("amount").value=t.amount;
-  $("category").value=t.category;
-  $("date").value=t.date;
-  $("note").value=t.note||"";
-
+  $("type").value=t.type;$("amount").value=t.amount;
+  $("category").value=t.category;$("date").value=t.date;$("note").value=t.note||"";
   $("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";
   $("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";
   $("cancelEditBtn").classList.remove("hidden");
   $("saveStatus").textContent="";
-
   $("formCard").scrollIntoView({behavior:"smooth"});
  }
-
  if(deleteButton){
   const id=deleteButton.dataset.delete;
-
   if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;
-
   try{
    await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));
-
    if(editingId===id)resetForm();
-
    $("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।";
-
-  }catch(error){
-   alert("মুছতে সমস্যা: "+error.message);
-  }
+  }catch(error){alert("মুছতে সমস্যা: "+error.message);}
  }
 });
 
-// RESET FORM
 function resetForm(){
- editingId=null;
- $("type").value="income";
- $("amount").value="";
- $("category").value="";
- $("date").value=today();
- $("note").value="";
+ editingId=null;$("type").value="income";$("amount").value="";
+ $("category").value="";$("date").value=today();$("note").value="";
  $("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";
  $("saveBtn").textContent="হিসাব সংরক্ষণ করুন";
  $("cancelEditBtn").classList.add("hidden");
 }
-
 $("cancelEditBtn").addEventListener("click",resetForm);
 
-// SAVE OR UPDATE
 $("saveBtn").addEventListener("click",async()=>{
-
- if(!currentUser){
-  alert("আগে Google Login করুন।");
-  return;
- }
-
- const type=$("type").value;
- const amount=Number($("amount").value);
- const category=$("category").value.trim();
- const date=$("date").value;
- const note=$("note").value.trim();
-
- if(!Number.isFinite(amount)||amount<=0){
-  alert("সঠিক টাকার পরিমাণ লিখুন।");
-  return;
- }
-
- if(!category||!date){
-  alert("খাতের নাম ও তারিখ লিখুন।");
-  return;
- }
-
- $("saveBtn").disabled=true;
- $("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";
-
+ if(!currentUser){alert("আগে Google Login করুন।");return;}
+ const type=$("type").value,amount=Number($("amount").value);
+ const category=$("category").value.trim(),date=$("date").value,note=$("note").value.trim();
+ if(!Number.isFinite(amount)||amount<=0){alert("সঠিক টাকার পরিমাণ লিখুন।");return;}
+ if(!category||!date){alert("খাতের নাম ও তারিখ লিখুন।");return;}
+ $("saveBtn").disabled=true;$("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";
  try{
-
   const data={type,amount,category,date,note};
-
   if(editingId){
-
-   await updateDoc(
-    doc(db,"users",currentUser.uid,"transactions",editingId),
-    data
-   );
-
+   await updateDoc(doc(db,"users",currentUser.uid,"transactions",editingId),data);
    $("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!";
-
   }else{
-
-   await addDoc(
-    collection(db,"users",currentUser.uid,"transactions"),
-    {...data,createdAt:serverTimestamp()}
-   );
-
+   await addDoc(collection(db,"users",currentUser.uid,"transactions"),{...data,createdAt:serverTimestamp()});
    $("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!";
   }
-
   resetForm();
-
  }catch(error){
-  console.error(error);
-  $("saveStatus").textContent="সমস্যা: "+error.message;
- }finally{
-  $("saveBtn").disabled=false;
- }
+  console.error(error);$("saveStatus").textContent="সমস্যা: "+error.message;
+ }finally{$("saveBtn").disabled=false;}
 });
-
 </script>
 </body>
 </html>
