@@ -53,16 +53,43 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
 @media(min-width:761px){.bottom-nav{display:none}}
 @media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-value{font-size:18px}.tool-grid{grid-template-columns:1fr}.form-actions{flex-direction:column}}
 @media print{.sidebar,.topbar,.bottom-nav,.welcome-actions,.form-actions,.toolbar button{display:none!important}.main-area{margin:0}.content{padding:0}.card,.stat-card{box-shadow:none;break-inside:avoid}}
+
+/* Premium animated sign-in experience */
+.login-stage{position:relative;isolation:isolate;min-height:100svh;width:100%;margin:0;overflow:hidden;display:grid;place-items:center;padding:34px 16px;background:radial-gradient(ellipse at 15% 15%,#1c7857 0,transparent 34%),radial-gradient(ellipse at 88% 82%,#164b39 0,transparent 38%),linear-gradient(135deg,#061b14 0%,#0a3022 48%,#071b15 100%);color:#172a21}
+.login-stage:before,.login-stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.login-stage:before{opacity:.13;background-image:linear-gradient(#b5f4d0 1px,transparent 1px),linear-gradient(90deg,#b5f4d0 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000 50%,transparent);animation:loginGridDrift 24s linear infinite}
+.login-stage:after{background:radial-gradient(circle at 50% 50%,transparent 0 34%,#03130e55 100%)}
+.login-panel{position:relative;z-index:3;width:min(460px,100%);padding:36px 38px 25px;text-align:center;background:linear-gradient(150deg,#fffffffa,#f6fbf8f5);border:1px solid #ffffffa8;border-radius:29px;box-shadow:0 35px 100px #0007,0 0 0 8px #ffffff0a;backdrop-filter:blur(18px);animation:loginPanelIn .85s cubic-bezier(.2,.8,.2,1) both}
+.login-brand-wrap{display:flex;justify-content:center;margin-bottom:17px}.login-brand-mark{position:relative;width:72px;height:72px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(145deg,#0c895b,#16bd7d);box-shadow:0 13px 28px #087a5040,inset 0 1px #ffffff75;transform:rotate(-5deg);animation:loginMarkFloat 4s ease-in-out infinite}.login-brand-mark span{font-size:39px;line-height:1;color:#fff;font-weight:900;text-shadow:0 3px 9px #00472c66}.login-brand-mark i{position:absolute;right:-7px;top:-8px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f5c66b;color:#67420c;font-size:13px;font-style:normal;border:3px solid #f9fcfa}
+.login-kicker{font-size:9px;letter-spacing:2.1px;font-weight:850;color:#168358;display:flex;align-items:center;justify-content:center;gap:8px}.login-kicker span{width:6px;height:6px;border-radius:50%;background:#18b879;box-shadow:0 0 0 4px #18b87920;animation:loginPulse 2s infinite}
+.login-panel h1{font-size:clamp(22px,5vw,28px);letter-spacing:-1.1px;font-weight:900;margin:9px 0 8px;color:#102d21}.login-panel h1 em{font-style:normal;color:#0b9a64}.login-lead{font-size:13px;line-height:1.85;color:#718278;margin:0}.login-feature-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:19px 0 22px}.login-feature-row span{font-size:9px;color:#557366;background:#edf7f1;border:1px solid #dfefe5;border-radius:20px;padding:6px 9px}
+.login-google{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:53px;border-radius:14px!important;background:linear-gradient(105deg,#087a50,#10a86d)!important;box-shadow:0 10px 22px #087a5033!important;overflow:hidden;font-size:13px!important}.login-google:before{content:"";position:absolute;top:-80%;left:-45%;width:35%;height:260%;background:#ffffff35;transform:rotate(25deg);animation:loginShimmer 4.2s ease-in-out infinite}.google-g{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#4285f4;font-weight:900;font-size:16px;box-shadow:0 2px 6px #00452b33}.login-arrow{position:absolute;right:17px;font-size:19px;transition:transform .2s}.login-google:hover .login-arrow{transform:translateX(4px)}
+.login-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:#9aa99f;font-size:10px}.login-divider span{height:1px;flex:1;background:#e3ece6}.login-guest{min-height:48px;border-radius:13px!important;background:#f4f8f5!important;border-color:#e1ebe4!important;color:#315d48!important;font-size:12px!important}.login-guest>span{font-size:17px}.login-guest:hover{background:#eaf5ee!important;transform:translateY(-1px)}
+#loginStatus{font-size:10px;line-height:1.65;color:#87968c;margin-top:14px}.login-footer{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:21px;padding-top:16px;border-top:1px solid #e8eee9;color:#9aaba0;font-size:8px;font-weight:800;letter-spacing:1.7px}.login-lock{color:#159866;font-size:12px}
+.login-glow{position:absolute;z-index:-1;width:360px;height:360px;border-radius:50%;filter:blur(2px);border:1px solid #b9f3d51c;box-shadow:inset 0 0 80px #7ce6b20a;pointer-events:none}.login-glow-a{left:-160px;top:8%;animation:loginDrift 13s ease-in-out infinite}.login-glow-b{right:-160px;bottom:2%;width:440px;height:440px;animation:loginDrift 17s ease-in-out infinite reverse}.login-orbit{position:absolute;z-index:-1;border:1px solid #b9f3d51c;border-radius:50%;pointer-events:none}.orbit-a{width:550px;height:220px;transform:rotate(-28deg);animation:loginOrbit 28s linear infinite}.orbit-b{width:430px;height:290px;transform:rotate(34deg);animation:loginOrbit 34s linear infinite reverse}
+@keyframes loginPanelIn{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes loginMarkFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(1deg)}}@keyframes loginPulse{0%,100%{box-shadow:0 0 0 4px #18b87920}50%{box-shadow:0 0 0 7px #18b8790c}}@keyframes loginShimmer{0%,60%{left:-45%}85%,100%{left:130%}}@keyframes loginGridDrift{to{background-position:54px 54px}}@keyframes loginDrift{50%{transform:translate(35px,-25px) scale(1.08)}}@keyframes loginOrbit{to{rotate:360deg}}
+@media(max-width:480px){.login-stage{padding:20px 14px}.login-panel{padding:29px 21px 21px;border-radius:24px}.login-brand-mark{width:65px;height:65px}.login-feature-row{gap:5px}.login-feature-row span{font-size:8px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.login-stage:before,.login-brand-mark,.login-kicker span,.login-google:before,.login-glow,.login-orbit,.login-panel{animation:none!important;transition:none!important}}
+body[data-theme="dark"] .login-panel{background:linear-gradient(150deg,#1c3026fa,#17271ff5);border-color:#ffffff1b;color:#e5eee8}body[data-theme="dark"] .login-panel h1{color:#e8f3ec}body[data-theme="dark"] .login-lead,body[data-theme="dark"] #loginStatus{color:#a5b8ab}body[data-theme="dark"] .login-feature-row span{background:#263e30;border-color:#365343;color:#c1ddca}body[data-theme="dark"] .login-divider span,body[data-theme="dark"] .login-footer{border-color:#304538}body[data-theme="dark"] .login-guest{background:#24392e!important;border-color:#365343!important;color:#cce8d7!important}
+
 </style>
 </head>
 <body>
-<section class="card" id="loginBox">
- <div class="brand-mark">A</div><h1>💚 AMAR-HISHAB PRO</h1>
- <p>আপনার ব্যক্তিগত আয়-ব্যয়ের হিসাব এখন আরও সহজ, সুন্দর ও নিরাপদ।</p>
- <button id="loginBtn" class="primary-btn full">🌐 Google দিয়ে Login করুন</button>
- <div style="display:flex;align-items:center;gap:10px;margin:16px 0;color:#91a097;font-size:11px"><span style="height:1px;background:#e5ede8;flex:1"></span>অথবা<span style="height:1px;background:#e5ede8;flex:1"></span></div>
- <button id="guestBtn" class="soft-btn full" type="button">👤 Guest Mode — Gmail ছাড়াই ব্যবহার করুন</button>
- <div id="loginStatus">Guest Mode-এ Gmail বা পাসওয়ার্ড লাগবে না। Guest হিসাব এই ডিভাইসের অ্যাকাউন্টে সংরক্ষিত হবে; অন্য ডিভাইসে নিজে থেকে দেখা যাবে না।</div>
+<section id="loginBox" class="login-stage">
+ <div class="login-glow login-glow-a"></div><div class="login-glow login-glow-b"></div>
+ <div class="login-panel">
+  <div class="login-brand-wrap"><div class="login-brand-mark"><span>A</span><i>✦</i></div></div>
+  <div class="login-kicker"><span></span> YOUR PERSONAL FINANCE SPACE</div>
+  <h1>AMAR-HISHAB <em>PRO</em></h1>
+  <p class="login-lead">আপনার প্রতিদিনের আয়-ব্যয়ের হিসাব<br>এখন আরও সহজ, সুন্দর ও নিরাপদ।</p>
+  <div class="login-feature-row"><span>✦ নিরাপদ হিসাব</span><span>◈ স্মার্ট ব্যবস্থাপনা</span><span>⌁ সহজ ব্যবহার</span></div>
+  <button id="loginBtn" class="primary-btn full login-google"><span class="google-g">G</span><span>Google দিয়ে Login করুন</span><span class="login-arrow">→</span></button>
+  <div class="login-divider"><span></span>অথবা<span></span></div>
+  <button id="guestBtn" class="soft-btn full login-guest" type="button"><span>♙</span> Guest Mode — Gmail ছাড়াই ব্যবহার করুন</button>
+  <div id="loginStatus">Guest Mode-এ Gmail বা পাসওয়ার্ড লাগবে না। Guest হিসাব এই ডিভাইসের অ্যাকাউন্টে সংরক্ষিত হবে; অন্য ডিভাইসে নিজে থেকে দেখা যাবে না।</div>
+  <div class="login-footer"><span class="login-lock">▣</span> YOUR MONEY. YOUR CONTROL.</div>
+ </div>
+ <div class="login-orbit orbit-a"></div><div class="login-orbit orbit-b"></div>
 </section>
 
 <div id="appShell" class="hidden">
