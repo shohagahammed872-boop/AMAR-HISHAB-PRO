@@ -215,6 +215,27 @@ svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}
 .card,.stat-card,.dashboard-hero,.nav-btn{backface-visibility:hidden}
 @media(min-resolution:2dppx){.brand-mark img,.welcome-logo{image-rendering:auto}}
 
+
+/* Refined app-start / refresh overlay */
+.auth-boot{background:rgba(8,24,17,.18)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;place-items:center;animation:refreshVeilIn .24s ease-out both}
+.auth-boot-card{position:relative;min-width:0;width:min(228px,calc(100vw - 48px));padding:20px 22px 17px!important;gap:0;border:1px solid rgba(255,255,255,.55)!important;border-radius:20px!important;background:rgba(250,255,251,.91)!important;color:#153b29!important;box-shadow:0 18px 55px rgba(5,39,24,.16),0 2px 8px rgba(5,39,24,.06)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:refreshCardIn .38s cubic-bezier(.2,.8,.2,1) both!important}
+.auth-boot-mark{position:relative;width:39px!important;height:39px!important;margin:0 0 10px!important;display:grid;place-items:center;border-radius:12px;overflow:hidden;background:#092b20;box-shadow:0 5px 14px rgba(7,65,40,.15)}
+.auth-boot-mark:after{content:"";position:absolute;inset:-3px;border:2px solid transparent;border-top-color:#c9a34b;border-right-color:#c9a34b;border-radius:50%;animation:refreshRing .95s linear infinite}
+.auth-boot-mark img{width:28px!important;height:28px!important;object-fit:contain;animation:none!important}
+.auth-boot-name{font-size:10px!important;letter-spacing:1.35px!important;color:#143d2a!important}
+.auth-boot-caption{font-size:11px!important;color:#6a7e71!important;opacity:1!important;margin-top:5px!important}
+.auth-boot-track{width:100%!important;height:3px!important;margin-top:14px!important;background:#e3eee7!important;border-radius:20px!important}
+.auth-boot-track span{width:32%!important;background:linear-gradient(90deg,#138957,#65c99a)!important;animation:refreshTrack 1.25s cubic-bezier(.4,0,.2,1) infinite!important}
+@keyframes refreshVeilIn{from{opacity:0}to{opacity:1}}
+@keyframes refreshCardIn{from{opacity:0;transform:translateY(8px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes refreshRing{to{transform:rotate(360deg)}}
+@keyframes refreshTrack{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+body[data-theme="dark"] .auth-boot-card{background:rgba(18,37,27,.94)!important;color:#effaf3!important;border-color:#ffffff20!important;box-shadow:0 20px 60px #0006!important}
+body[data-theme="dark"] .auth-boot-name{color:#e6f6eb!important}
+body[data-theme="dark"] .auth-boot-caption{color:#a8c4b2!important}
+body[data-theme="dark"] .auth-boot-track{background:#294536!important}
+@media(prefers-reduced-motion:reduce){.auth-boot,.auth-boot-card,.auth-boot-mark:after,.auth-boot-track span{animation:none!important}}
+
 </style>
 </head>
 <body>
