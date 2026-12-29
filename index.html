@@ -48,6 +48,11 @@ body[data-theme="dark"] .bottom-nav button.active{color:#5bd49b}
 body[data-theme="dark"] #loginBox{background:#192720;color:var(--ink)}
 body[data-theme="dark"] .danger-btn{background:#3b2425;color:#ffb8b8;border-color:#633638}
 footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
+.floating-support{position:fixed;right:19px;bottom:22px;z-index:36;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;background:linear-gradient(145deg,#25d366,#119b50);box-shadow:0 8px 24px #087a5045;border:2px solid #ffffffd9;transition:transform .2s,box-shadow .2s}
+.floating-support span{font-family:Arial,sans-serif;font-size:27px;font-weight:700;line-height:1;transform:rotate(-18deg)}
+.floating-support:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 12px 28px #087a505c}
+body[data-theme="dark"] #page-settings .card[style*="linear-gradient"]{background:linear-gradient(125deg,#1c3327,#192720)!important;border-color:#365343!important}
+@media(max-width:760px){.floating-support{right:13px;bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px}}
 #installApp{display:none}
 @media(max-width:1100px){:root{--sidebar:220px}.content{padding:22px}.topbar{padding:0 22px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.dashboard-hero{min-height:205px;padding:22px 19px}.hero-art{right:-47px;opacity:.28}.dashboard-hero-copy{max-width:100%}.dashboard-hero h2{max-width:290px}.hero-actions{max-width:280px}.guest-upgrade-card{grid-template-columns:auto 1fr}.guest-upgrade-card>button{grid-column:1/-1;width:100%}.guest-upgrade-card .status{grid-column:1/-1}:root{--sidebar:0px}.sidebar{width:270px;transform:translateX(-100%);transition:transform .22s;box-shadow:15px 0 35px #0002}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.topbar{height:66px;padding:0 15px}.mobile-menu{display:block}.page-heading{font-size:17px}.top-date{display:none}.content{padding:18px 13px 86px}.welcome-row{align-items:flex-start;flex-direction:column}.welcome-title{font-size:19px}.stats-grid{gap:9px}.stat-card{padding:14px}.stat-value{font-size:20px}.stat-icon{width:32px;height:32px}.two-col,.profile-layout{grid-template-columns:1fr}.three-col{grid-template-columns:1fr 1fr}.card{padding:16px;border-radius:16px}.chart-wrap{height:235px}.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #102b1b0c}.bottom-nav button{border:0;background:transparent;color:#78877e;font-size:9px;padding:4px 1px;display:grid;gap:2px;justify-items:center}.bottom-nav button span{font-size:17px}.bottom-nav button.active{color:var(--green);font-weight:800}.form-grid{grid-template-columns:1fr}.field.full-field{grid-column:auto}.toolbar{align-items:stretch}.toolbar .search-input{min-width:100%}.toolbar .filter-input{flex:1;min-width:0}.tool-grid{grid-template-columns:1fr 1fr}}
@@ -261,6 +266,13 @@ body[data-theme="dark"] .login-panel{background:linear-gradient(150deg,#1c3026fa
       <input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><div id="backupStatus" class="status"></div>
      </section>
     </div>
+    <section class="card" style="margin-top:18px;border-color:#ccebd9;background:linear-gradient(125deg,#f1fbf5,#ffffff)">
+     <div class="card-head"><div><h3 class="card-title">💬 যোগাযোগ ও সহায়তা</h3><div class="card-note">অ্যাপ ব্যবহারে কোনো সমস্যা বা পরামর্শ থাকলে যোগাযোগ করুন।</div></div><div class="upgrade-icon">🤝</div></div>
+     <div class="two-col" style="gap:12px">
+      <a class="tool-tile" href="https://wa.me/8801303818025" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit"><strong>🟢 WhatsApp</strong><p style="font-size:13px;margin:7px 0 12px">+880 1303-818025</p><span class="primary-btn" style="display:block;text-align:center">WhatsApp-এ মেসেজ দিন</span></a>
+      <a class="tool-tile" href="mailto:shohag.ahammed872@gmail.com" style="text-decoration:none;color:inherit"><strong>✉️ ইমেইল</strong><p style="font-size:13px;margin:7px 0 12px;overflow-wrap:anywhere">shohag.ahammed872@gmail.com</p><span class="soft-btn" style="display:block;text-align:center">ইমেইল পাঠান</span></a>
+     </div>
+    </section>
     <section class="card" style="margin-top:18px"><h3 class="card-title">🔐 ডেটা ও নিরাপত্তা</h3><p class="card-note">আপনার আয়-ব্যয়ের হিসাব Firebase Firestore-এ আপনার Google অ্যাকাউন্টের অধীনে সংরক্ষিত হয়। বাজেট, সাউন্ড এবং প্রোফাইলের স্থানীয় তথ্য এই ডিভাইসের ব্রাউজারে থাকে।</p></section>
    </section>
 
@@ -306,6 +318,7 @@ body[data-theme="dark"] .login-panel{background:linear-gradient(150deg,#1c3026fa
     <section class="card guest-upgrade-card" id="guestUpgradeCard"><div class="upgrade-icon">🔐</div><div class="upgrade-copy"><h3>আপনার Guest হিসাব Gmail দিয়ে সুরক্ষিত করুন</h3><p>Guest account হারিয়ে গেলে হিসাব পুনরুদ্ধার কঠিন হতে পারে। একই হিসাব রেখে Gmail যুক্ত করে সুরক্ষিত করুন।</p></div><button id="upgradeGuestBtn" class="primary-btn">Google Account যুক্ত করুন</button><div id="upgradeGuestStatus" class="status"></div></section>
    </section>
    <footer>AMAR-HISHAB PRO · আপনার হিসাব, আপনার নিয়ন্ত্রণ</footer>
+    <a class="floating-support" href="https://wa.me/8801303818025" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Support" title="WhatsApp Support"><span>☏</span></a>
   </main>
  </div>
 </div>
