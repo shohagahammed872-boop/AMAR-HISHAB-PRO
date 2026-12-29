@@ -302,6 +302,48 @@ body[data-theme="dark"] .auth-boot-card{
  box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
 }
 
+
+/* Live Motion Pack — subtle premium ambient animations */
+.sync-indicator:before{
+ animation:ahpLiveDot 1.8s ease-in-out infinite;
+ box-shadow:0 0 0 0 color-mix(in srgb,currentColor 24%,transparent);
+}
+.inbox-bell:has(.inbox-badge:not(.hidden)){
+ animation:ahpBellFloat 3.8s ease-in-out infinite;
+}
+.inbox-badge:not(.hidden){animation:ahpBadgeGlow 2.4s ease-in-out infinite}
+.bottom-nav button.active{position:relative}
+.bottom-nav button.active:before{
+ content:"";position:absolute;top:-7px;left:50%;width:22px;height:3px;
+ border-radius:8px;background:linear-gradient(90deg,#0c8054,#67d6a0);
+ transform:translateX(-50%);box-shadow:0 0 10px #35b98170;
+ animation:ahpNavBreath 2.8s ease-in-out infinite;
+}
+.progress>div{position:relative;overflow:hidden}
+.progress>div:after{
+ content:"";position:absolute;inset:0;width:42%;
+ background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+ transform:translateX(-120%);animation:ahpProgressGlint 2.6s ease-in-out infinite;
+}
+.stat-icon{animation:ahpIconDrift 5.5s ease-in-out infinite}
+.stat-card:nth-child(2) .stat-icon{animation-delay:-1.2s}
+.stat-card:nth-child(3) .stat-icon{animation-delay:-2.4s}
+.stat-card:nth-child(4) .stat-icon{animation-delay:-3.6s}
+.card-head .card-title{transition:color .25s ease}
+.card:hover .card-head .card-title{color:var(--green)}
+.primary-btn,.hero-primary{background-size:180% 180%;animation:ahpButtonTint 7s ease-in-out infinite}
+@keyframes ahpLiveDot{0%,100%{opacity:1;box-shadow:0 0 0 0 #18a66b30}50%{opacity:.65;box-shadow:0 0 0 5px #18a66b08}}
+@keyframes ahpBellFloat{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}94%{transform:rotate(7deg)}97%{transform:rotate(-4deg)}}
+@keyframes ahpBadgeGlow{0%,100%{box-shadow:0 0 0 0 #e44c5530}50%{box-shadow:0 0 0 4px #e44c550d}}
+@keyframes ahpNavBreath{0%,100%{opacity:.65;transform:translateX(-50%) scaleX(.82)}50%{opacity:1;transform:translateX(-50%) scaleX(1.12)}}
+@keyframes ahpProgressGlint{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(260%)}}
+@keyframes ahpIconDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ahpButtonTint{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){
+ .sync-indicator:before,.inbox-bell,.inbox-badge,.bottom-nav button.active:before,
+ .progress>div:after,.stat-icon,.primary-btn,.hero-primary{animation:none!important}
+}
+
 </style>
 </head>
 <body>
