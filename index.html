@@ -1,15 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071510">
-<title>AMAR-HISHAB PRO</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#071510;color:#fff;font-family:Arial,sans-serif;padding:20px}
-header{padding:15px 0;border-bottom:1px solid #254536}
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -47,6 +35,8 @@ button{
 }
 button:disabled{opacity:.5}
 .secondary{background:#254535}
+.danger{background:#9b3030}
+.smallbtn{width:auto;padding:8px 12px;font-size:12px;margin:8px 4px 0 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{
  background:#102b1d;padding:17px;border-radius:15px;
@@ -69,6 +59,7 @@ button:disabled{opacity:.5}
 .hidden{display:none!important}
 .status{font-size:13px;color:#a4c4b1;margin-top:10px}
 footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
+.actions{display:flex;gap:5px;flex-wrap:wrap}
 </style>
 </head>
 
@@ -89,59 +80,60 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
 
 <main id="app" class="hidden">
 
- <section class="card">
-  <div id="welcome">আমার হিসাব</div>
-  <div class="muted" id="userEmail"></div>
-  <button class="secondary" id="logoutBtn">Logout</button>
- </section>
+<section class="card">
+ <div id="welcome">আমার হিসাব</div>
+ <div class="muted" id="userEmail"></div>
+ <button class="secondary" id="logoutBtn">Logout</button>
+</section>
 
- <section class="stats">
-  <div class="stat">
-   <small>মোট আয়</small>
-   <strong class="green" id="income">৳ ০</strong>
-  </div>
-  <div class="stat">
-   <small>মোট ব্যয়</small>
-   <strong class="red" id="expense">৳ ০</strong>
-  </div>
- </section>
+<section class="stats">
+ <div class="stat">
+  <small>মোট আয়</small>
+  <strong class="green" id="income">৳ ০</strong>
+ </div>
+ <div class="stat">
+  <small>মোট ব্যয়</small>
+  <strong class="red" id="expense">৳ ০</strong>
+ </div>
+</section>
 
- <section class="card balance">
-  <small class="muted">বর্তমান ব্যালেন্স</small>
-  <h2 class="green" id="balance">৳ ০</h2>
- </section>
+<section class="card balance">
+ <small class="muted">বর্তমান ব্যালেন্স</small>
+ <h2 class="green" id="balance">৳ ০</h2>
+</section>
 
- <section class="card">
-  <h3>➕ নতুন হিসাব যোগ করুন</h3>
+<section class="card" id="formCard">
+ <h3 id="formTitle">➕ নতুন হিসাব যোগ করুন</h3>
 
-  <label class="muted">হিসাবের ধরন</label>
-  <select id="type">
-   <option value="income">আয়</option>
-   <option value="expense">ব্যয়</option>
-  </select>
+ <label class="muted">হিসাবের ধরন</label>
+ <select id="type">
+  <option value="income">আয়</option>
+  <option value="expense">ব্যয়</option>
+ </select>
 
-  <label class="muted">টাকার পরিমাণ</label>
-  <input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন: ৫০০">
+ <label class="muted">টাকার পরিমাণ</label>
+ <input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন: ৫০০">
 
-  <label class="muted">খাতের নাম</label>
-  <input id="category" type="text" placeholder="যেমন: ব্যবসা, বাজার, বেতন">
+ <label class="muted">খাতের নাম</label>
+ <input id="category" type="text" placeholder="যেমন: ব্যবসা, বাজার, বেতন">
 
-  <label class="muted">তারিখ</label>
-  <input id="date" type="date">
+ <label class="muted">তারিখ</label>
+ <input id="date" type="date">
 
-  <label class="muted">বিস্তারিত</label>
-  <input id="note" type="text" placeholder="বিস্তারিত লিখুন (ঐচ্ছিক)">
+ <label class="muted">বিস্তারিত</label>
+ <input id="note" type="text" placeholder="বিস্তারিত লিখুন (ঐচ্ছিক)">
 
-  <button id="saveBtn">হিসাব সংরক্ষণ করুন</button>
-  <div class="status" id="saveStatus"></div>
- </section>
+ <button id="saveBtn">হিসাব সংরক্ষণ করুন</button>
+ <button id="cancelEditBtn" class="secondary hidden">পরিবর্তন বাতিল করুন</button>
+ <div class="status" id="saveStatus"></div>
+</section>
 
- <section class="card">
-  <h3>📋 সাম্প্রতিক হিসাব</h3>
-  <div id="transactions">
-   <div class="empty">হিসাব লোড হচ্ছে...</div>
-  </div>
- </section>
+<section class="card">
+ <h3>📋 সাম্প্রতিক হিসাব</h3>
+ <div id="transactions">
+  <div class="empty">হিসাব লোড হচ্ছে...</div>
+ </div>
+</section>
 
 </main>
 
@@ -154,106 +146,89 @@ import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
- getAuth,
- GoogleAuthProvider,
- signInWithPopup,
- onAuthStateChanged,
- signOut
+ getAuth,GoogleAuthProvider,signInWithPopup,
+ onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- addDoc,
- query,
- orderBy,
- onSnapshot,
- serverTimestamp
+ getFirestore,collection,addDoc,query,orderBy,
+ onSnapshot,serverTimestamp,updateDoc,deleteDoc,doc
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",
- authDomain: "amar-hishab-9fa19.firebaseapp.com",
- projectId: "amar-hishab-9fa19",
- storageBucket: "amar-hishab-9fa19.firebasestorage.app",
- messagingSenderId: "552761035244",
- appId: "1:552761035244:web:f2d0fcdc00b2c7e94d58c9"
+ apiKey:"AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",
+ authDomain:"amar-hishab-9fa19.firebaseapp.com",
+ projectId:"amar-hishab-9fa19",
+ storageBucket:"amar-hishab-9fa19.firebasestorage.app",
+ messagingSenderId:"552761035244",
+ appId:"1:552761035244:web:f2d0fcdc00b2c7e94d58c9"
 };
 
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
+const firebaseApp=initializeApp(firebaseConfig);
+const auth=getAuth(firebaseApp);
+const db=getFirestore(firebaseApp);
 
-const provider = new GoogleAuthProvider();
-provider.setCustomParameters({
- prompt: "select_account"
-});
-
+const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
 auth.useDeviceLanguage();
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let currentUser = null;
-let unsubscribe = null;
+let currentUser=null;
+let unsubscribe=null;
+let editingId=null;
+let transactionCache={};
 
 function today(){
- const d = new Date();
- const offset = d.getTimezoneOffset();
- return new Date(d.getTime()-offset*60000)
+ const d=new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000)
  .toISOString().slice(0,10);
 }
 
-$("date").value = today();
+$("date").value=today();
 
 function money(value){
- return "৳ " + Number(value).toLocaleString("en-IN",{
- maximumFractionDigits:2
+ return "৳ "+Number(value).toLocaleString("en-IN",{
+  maximumFractionDigits:2
  });
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 // GOOGLE LOGIN
 $("loginBtn").addEventListener("click",async()=>{
- $("loginBtn").disabled = true;
- $("loginStatus").textContent = "Google Login হচ্ছে...";
+ $("loginBtn").disabled=true;
+ $("loginStatus").textContent="Google Login হচ্ছে...";
 
  try{
   await signInWithPopup(auth,provider);
-  $("loginStatus").textContent = "Login সফল হয়েছে!";
  }catch(error){
   console.error(error);
-
-  const messages = {
-   "auth/unauthorized-domain":"Firebase Authorized Domains-এ ওয়েবসাইটের ডোমেইন যোগ করুন।",
-   "auth/popup-blocked":"ব্রাউজারের Popup অনুমতি চালু করুন।",
-   "auth/popup-closed-by-user":"Login বন্ধ হয়েছে। আবার চেষ্টা করুন।",
-   "auth/operation-not-allowed":"Firebase-এ Google Sign-in চালু আছে কি না পরীক্ষা করুন।"
-  };
-
-  $("loginStatus").textContent =
-   messages[error.code] || "Login সমস্যা: " + error.message;
-
+  $("loginStatus").textContent="Login সমস্যা: "+error.message;
  }finally{
-  $("loginBtn").disabled = false;
+  $("loginBtn").disabled=false;
  }
 });
 
 // AUTHENTICATION
 onAuthStateChanged(auth,user=>{
- currentUser = user;
+ currentUser=user;
 
  $("loginBox").classList.toggle("hidden",!!user);
  $("app").classList.toggle("hidden",!user);
 
  if(unsubscribe){
   unsubscribe();
-  unsubscribe = null;
+  unsubscribe=null;
  }
 
  if(user){
-  $("welcome").textContent =
-   "স্বাগতম, " + (user.displayName || "ব্যবহারকারী");
-
-  $("userEmail").textContent = user.email || "";
+  $("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");
+  $("userEmail").textContent=user.email||"";
   loadTransactions(user.uid);
  }
 });
@@ -263,77 +238,139 @@ $("logoutBtn").addEventListener("click",async()=>{
  try{
   await signOut(auth);
  }catch(error){
-  alert("Logout সমস্যা: " + error.message);
+  alert(error.message);
  }
 });
 
-// LOAD CLOUD DATA
+// LOAD TRANSACTIONS
 function loadTransactions(uid){
 
- const ref = collection(db,"users",uid,"transactions");
+ const ref=collection(db,"users",uid,"transactions");
+ const q=query(ref,orderBy("createdAt","desc"));
 
- const q = query(ref,orderBy("createdAt","desc"));
+ unsubscribe=onSnapshot(q,snapshot=>{
 
- unsubscribe = onSnapshot(q,snapshot=>{
+  let totalIncome=0;
+  let totalExpense=0;
+  let html="";
 
-  let totalIncome = 0;
-  let totalExpense = 0;
-  let html = "";
+  transactionCache={};
 
-  snapshot.forEach(doc=>{
+  snapshot.forEach(item=>{
 
-   const t = doc.data();
-   const amount = Number(t.amount) || 0;
+   const t=item.data();
+   const id=item.id;
+   transactionCache[id]=t;
 
-   if(t.type === "income"){
-    totalIncome += amount;
-   }else{
-    totalExpense += amount;
-   }
+   const amount=Number(t.amount)||0;
 
-   const label = t.type === "income" ? "আয়" : "ব্যয়";
-   const symbol = t.type === "income" ? "+" : "-";
-   const color = t.type === "income" ? "green" : "red";
+   if(t.type==="income") totalIncome+=amount;
+   else totalExpense+=amount;
 
-   html += `
+   const isIncome=t.type==="income";
+   const label=isIncome?"আয়":"ব্যয়";
+   const symbol=isIncome?"+":"-";
+   const color=isIncome?"green":"red";
+
+   html+=`
    <div class="item">
     <div>
-     <strong>${escapeHTML(label)} — ${escapeHTML(t.category || "")}</strong>
-     <small>${escapeHTML(t.date || "")}</small>
-     <small>${escapeHTML(t.note || "")}</small>
+     <strong>${escapeHTML(label)} — ${escapeHTML(t.category)}</strong>
+     <small>${escapeHTML(t.date)}</small>
+     <small>${escapeHTML(t.note)}</small>
+
+     <div class="actions">
+      <button class="smallbtn secondary" data-edit="${id}">
+       ✏️ Edit
+      </button>
+      <button class="smallbtn danger" data-delete="${id}">
+       🗑️ Delete
+      </button>
+     </div>
     </div>
+
     <div class="amount ${color}">
      ${symbol}${money(amount)}
     </div>
    </div>`;
   });
 
-  $("income").textContent = money(totalIncome);
-  $("expense").textContent = money(totalExpense);
-  $("balance").textContent = money(totalIncome-totalExpense);
+  $("income").textContent=money(totalIncome);
+  $("expense").textContent=money(totalExpense);
+  $("balance").textContent=money(totalIncome-totalExpense);
 
-  $("transactions").innerHTML =
-   html || '<div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</div>';
+  $("transactions").innerHTML=html||
+   '<div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</div>';
 
  },error=>{
   console.error(error);
-  $("transactions").innerHTML =
-   '<div class="empty">ডেটাবেসে প্রবেশ করা যাচ্ছে না। Firestore Security Rules পরীক্ষা করুন।</div>';
+  $("transactions").innerHTML=
+   '<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(error.message)+'</div>';
  });
 }
 
-// HTML SECURITY
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[char]);
+// EDIT AND DELETE BUTTONS
+$("transactions").addEventListener("click",async event=>{
+
+ const editButton=event.target.closest("[data-edit]");
+ const deleteButton=event.target.closest("[data-delete]");
+
+ if(editButton){
+  const id=editButton.dataset.edit;
+  const t=transactionCache[id];
+
+  if(!t)return;
+
+  editingId=id;
+
+  $("type").value=t.type;
+  $("amount").value=t.amount;
+  $("category").value=t.category;
+  $("date").value=t.date;
+  $("note").value=t.note||"";
+
+  $("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";
+  $("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";
+  $("cancelEditBtn").classList.remove("hidden");
+  $("saveStatus").textContent="";
+
+  $("formCard").scrollIntoView({behavior:"smooth"});
+ }
+
+ if(deleteButton){
+  const id=deleteButton.dataset.delete;
+
+  if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;
+
+  try{
+   await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));
+
+   if(editingId===id)resetForm();
+
+   $("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।";
+
+  }catch(error){
+   alert("মুছতে সমস্যা: "+error.message);
+  }
+ }
+});
+
+// RESET FORM
+function resetForm(){
+ editingId=null;
+ $("type").value="income";
+ $("amount").value="";
+ $("category").value="";
+ $("date").value=today();
+ $("note").value="";
+ $("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";
+ $("saveBtn").textContent="হিসাব সংরক্ষণ করুন";
+ $("cancelEditBtn").classList.add("hidden");
 }
 
-// SAVE TRANSACTION
+$("cancelEditBtn").addEventListener("click",resetForm);
+
+// SAVE OR UPDATE
 $("saveBtn").addEventListener("click",async()=>{
 
  if(!currentUser){
@@ -341,52 +378,55 @@ $("saveBtn").addEventListener("click",async()=>{
   return;
  }
 
- const type = $("type").value;
- const amount = Number($("amount").value);
- const category = $("category").value.trim();
- const date = $("date").value;
- const note = $("note").value.trim();
+ const type=$("type").value;
+ const amount=Number($("amount").value);
+ const category=$("category").value.trim();
+ const date=$("date").value;
+ const note=$("note").value.trim();
 
- if(!Number.isFinite(amount) || amount<=0){
+ if(!Number.isFinite(amount)||amount<=0){
   alert("সঠিক টাকার পরিমাণ লিখুন।");
   return;
  }
 
- if(!category || !date){
+ if(!category||!date){
   alert("খাতের নাম ও তারিখ লিখুন।");
   return;
  }
 
- $("saveBtn").disabled = true;
- $("saveStatus").textContent = "সংরক্ষণ করা হচ্ছে...";
+ $("saveBtn").disabled=true;
+ $("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";
 
  try{
 
-  await addDoc(
-   collection(db,"users",currentUser.uid,"transactions"),
-   {
-    type,
-    amount,
-    category,
-    date,
-    note,
-    createdAt:serverTimestamp()
-   }
-  );
+  const data={type,amount,category,date,note};
 
-  $("amount").value = "";
-  $("category").value = "";
-  $("note").value = "";
-  $("date").value = today();
+  if(editingId){
 
-  $("saveStatus").textContent = "হিসাব সফলভাবে সংরক্ষিত হয়েছে!";
+   await updateDoc(
+    doc(db,"users",currentUser.uid,"transactions",editingId),
+    data
+   );
+
+   $("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!";
+
+  }else{
+
+   await addDoc(
+    collection(db,"users",currentUser.uid,"transactions"),
+    {...data,createdAt:serverTimestamp()}
+   );
+
+   $("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!";
+  }
+
+  resetForm();
 
  }catch(error){
   console.error(error);
-  $("saveStatus").textContent =
-   "সংরক্ষণ হয়নি। Firestore Security Rules পরীক্ষা করতে হবে।";
+  $("saveStatus").textContent="সমস্যা: "+error.message;
  }finally{
-  $("saveBtn").disabled = false;
+  $("saveBtn").disabled=false;
  }
 });
 
