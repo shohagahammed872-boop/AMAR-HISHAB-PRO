@@ -46,21 +46,18 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
  <div class="logo">AMAR-HISHAB PRO</div>
  <div class="subtitle">Your Smart Personal Finance Manager</div>
 </header>
-
 <section class="card" id="loginBox">
  <h2>স্বাগতম! 👋</h2>
  <p class="muted">আপনার ব্যক্তিগত হিসাব নিরাপদে পরিচালনা করুন।</p>
  <button id="loginBtn">🌐 Google দিয়ে Login</button>
  <div class="status" id="loginStatus">Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</div>
 </section>
-
 <main id="app" class="hidden">
 <section class="card">
  <div id="welcome">আমার হিসাব</div>
  <div class="muted" id="userEmail"></div>
  <button class="secondary" id="logoutBtn">Logout</button>
 </section>
-
 <section class="stats">
  <div class="stat"><small>মোট আয়</small><strong class="green" id="income">৳ ০</strong></div>
  <div class="stat"><small>মোট ব্যয়</small><strong class="red" id="expense">৳ ০</strong></div>
@@ -69,7 +66,6 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
  <small class="muted">বর্তমান ব্যালেন্স</small>
  <h2 class="green" id="balance">৳ ০</h2>
 </section>
-
 <section class="card">
  <h3>📊 মাসিক রিপোর্ট</h3>
  <label class="muted">মাস নির্বাচন করুন</label>
@@ -80,7 +76,6 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
  </div>
  <p class="muted">মাসের অবশিষ্ট: <strong id="monthBalance" class="green">৳ ০</strong></p>
 </section>
-
 <section class="card" id="formCard">
  <h3 id="formTitle">➕ নতুন হিসাব যোগ করুন</h3>
  <label class="muted">হিসাবের ধরন</label>
@@ -97,26 +92,24 @@ footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}
  <button id="cancelEditBtn" class="secondary hidden">পরিবর্তন বাতিল করুন</button>
  <div class="status" id="saveStatus"></div>
 </section>
-
 <section class="card">
  <h3>🔎 হিসাব খুঁজুন</h3>
  <input id="searchInput" type="search" placeholder="খাত, বিবরণ বা তারিখ লিখুন">
  <label class="muted">তারিখ অনুযায়ী মাস ফিল্টার</label>
  <input id="filterMonth" type="month">
  <button id="clearFilters" class="secondary">ফিল্টার পরিষ্কার করুন</button>
- <button id="exportCsv" class="secondary">⬇️ Excel রিপোর্ট ডাউনলোড</button>
+ <button id="exportCsv" class="secondary">⬇️ Professional Excel রিপোর্ট ডাউনলোড</button>
  <h3 style="margin-top:20px">📋 সাম্প্রতিক হিসাব</h3>
  <div id="transactions"><div class="empty">হিসাব লোড হচ্ছে...</div></div>
 </section>
 </main>
 <footer>AMAR-HISHAB PRO © 2026</footer>
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp,updateDoc,deleteDoc,doc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
 const firebaseConfig={
  apiKey:"AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",
  authDomain:"amar-hishab-9fa19.firebaseapp.com",
@@ -126,203 +119,89 @@ const firebaseConfig={
  appId:"1:552761035244:web:f2d0fcdc00b2c7e94d58c9"
 };
 const appFirebase=initializeApp(firebaseConfig);
-const auth=getAuth(appFirebase);
-const db=getFirestore(appFirebase);
-const provider=new GoogleAuthProvider();
+const auth=getAuth(appFirebase),db=getFirestore(appFirebase),provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 auth.useDeviceLanguage();
 const $=id=>document.getElementById(id);
-let currentUser=null,unsubscribe=null,editingId=null;
-let transactionCache={},allTransactions=[];
-
-function today(){
- const d=new Date();
- return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
-}
-function money(value){
- return "৳ "+Number(value).toLocaleString("en-IN",{maximumFractionDigits:2});
-}
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-$("date").value=today();
-$("reportMonth").value=today().slice(0,7);
-
+let currentUser=null,unsubscribe=null,editingId=null,transactionCache={},allTransactions=[];
+function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function money(value){return "৳ "+Number(value).toLocaleString("en-IN",{maximumFractionDigits:2});}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("date").value=today();$("reportMonth").value=today().slice(0,7);
 $("loginBtn").addEventListener("click",async()=>{
- $("loginBtn").disabled=true;
- $("loginStatus").textContent="Google Login হচ্ছে...";
+ $("loginBtn").disabled=true;$("loginStatus").textContent="Google Login হচ্ছে...";
  try{await signInWithPopup(auth,provider);}
  catch(error){console.error(error);$("loginStatus").textContent="Login সমস্যা: "+error.message;}
  finally{$("loginBtn").disabled=false;}
 });
-
 onAuthStateChanged(auth,user=>{
- currentUser=user;
- $("loginBox").classList.toggle("hidden",!!user);
- $("app").classList.toggle("hidden",!user);
+ currentUser=user;$("loginBox").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);
  if(unsubscribe){unsubscribe();unsubscribe=null;}
- if(user){
-  $("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");
-  $("userEmail").textContent=user.email||"";
-  loadTransactions(user.uid);
- }
+ if(user){$("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");$("userEmail").textContent=user.email||"";loadTransactions(user.uid);}
 });
-$("logoutBtn").addEventListener("click",async()=>{
- try{await signOut(auth);}catch(error){alert("Logout সমস্যা: "+error.message);}
-});
-
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(error){alert("Logout সমস্যা: "+error.message);}});
 function renderMonthlyReport(){
- const month=$("reportMonth").value;
- let income=0,expense=0;
- allTransactions.forEach(({data:t})=>{
-  if(!month||!String(t.date||"").startsWith(month))return;
-  const amount=Number(t.amount)||0;
-  if(t.type==="income")income+=amount;
-  else if(t.type==="expense")expense+=amount;
- });
- $("monthIncome").textContent=money(income);
- $("monthExpense").textContent=money(expense);
- $("monthBalance").textContent=money(income-expense);
+ const month=$("reportMonth").value;let income=0,expense=0;
+ allTransactions.forEach(({data:t})=>{if(!month||!String(t.date||"").startsWith(month))return;const a=Number(t.amount)||0;if(t.type==="income")income+=a;else if(t.type==="expense")expense+=a;});
+ $("monthIncome").textContent=money(income);$("monthExpense").textContent=money(expense);$("monthBalance").textContent=money(income-expense);
 }
-
 function renderTransactions(){
- const month=$("filterMonth").value;
- const search=$("searchInput").value.trim().toLowerCase();
- const filtered=allTransactions.filter(({data:t})=>{
-  const monthMatch=!month||String(t.date||"").startsWith(month);
-  const searchable=[t.category,t.note,t.date,t.type].join(" ").toLowerCase();
-  return monthMatch&&searchable.includes(search);
- });
+ const month=$("filterMonth").value,search=$("searchInput").value.trim().toLowerCase();
+ const filtered=allTransactions.filter(({data:t})=>{const mm=!month||String(t.date||"").startsWith(month);return mm&&[t.category,t.note,t.date,t.type].join(" ").toLowerCase().includes(search);});
  let html="";
- filtered.forEach(({id,data:t})=>{
-  const amount=Number(t.amount)||0;
-  const isIncome=t.type==="income";
-  html+=`
-  <div class="item">
-   <div>
-    <strong>${escapeHTML(isIncome?"আয়":"ব্যয়")} — ${escapeHTML(t.category)}</strong>
-    <small>${escapeHTML(t.date)}</small>
-    <small>${escapeHTML(t.note)}</small>
-    <div class="actions">
-     <button class="smallbtn secondary" data-edit="${id}">✏️ Edit</button>
-     <button class="smallbtn danger" data-delete="${id}">🗑️ Delete</button>
-    </div>
-   </div>
-   <div class="amount ${isIncome?"green":"red"}">${isIncome?"+":"-"}${money(amount)}</div>
-  </div>`;
- });
+ filtered.forEach(({id,data:t})=>{const amount=Number(t.amount)||0,isIncome=t.type==="income";
+ html+=`<div class="item"><div><strong>${escapeHTML(isIncome?"আয়":"ব্যয়")} — ${escapeHTML(t.category)}</strong><small>${escapeHTML(t.date)}</small><small>${escapeHTML(t.note)}</small><div class="actions"><button class="smallbtn secondary" data-edit="${id}">✏️ Edit</button><button class="smallbtn danger" data-delete="${id}">🗑️ Delete</button></div></div><div class="amount ${isIncome?"green":"red"}">${isIncome?"+":"-"}${money(amount)}</div></div>`;});
  $("transactions").innerHTML=html||'<div class="empty">এই ফিল্টারে কোনো হিসাব পাওয়া যায়নি।</div>';
 }
-
 function loadTransactions(uid){
- const ref=collection(db,"users",uid,"transactions");
- const q=query(ref,orderBy("createdAt","desc"));
+ const ref=collection(db,"users",uid,"transactions"),q=query(ref,orderBy("createdAt","desc"));
  unsubscribe=onSnapshot(q,snapshot=>{
-  let totalIncome=0,totalExpense=0;
-  transactionCache={};allTransactions=[];
-  snapshot.forEach(item=>{
-   const t=item.data();
-   transactionCache[item.id]=t;
-   allTransactions.push({id:item.id,data:t});
-   const amount=Number(t.amount)||0;
-   if(t.type==="income")totalIncome+=amount;
-   else if(t.type==="expense")totalExpense+=amount;
-  });
-  $("income").textContent=money(totalIncome);
-  $("expense").textContent=money(totalExpense);
-  $("balance").textContent=money(totalIncome-totalExpense);
-  renderMonthlyReport();
-  renderTransactions();
- },error=>{
-  console.error(error);
-  $("transactions").innerHTML='<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(error.message)+'</div>';
- });
+  let totalIncome=0,totalExpense=0;transactionCache={};allTransactions=[];
+  snapshot.forEach(item=>{const t=item.data();transactionCache[item.id]=t;allTransactions.push({id:item.id,data:t});const a=Number(t.amount)||0;if(t.type==="income")totalIncome+=a;else if(t.type==="expense")totalExpense+=a;});
+  $("income").textContent=money(totalIncome);$("expense").textContent=money(totalExpense);$("balance").textContent=money(totalIncome-totalExpense);renderMonthlyReport();renderTransactions();
+ },error=>{$("transactions").innerHTML='<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(error.message)+'</div>';});
 }
 $("searchInput").addEventListener("input",renderTransactions);
 $("filterMonth").addEventListener("input",renderTransactions);
 $("reportMonth").addEventListener("input",renderMonthlyReport);
-$("clearFilters").addEventListener("click",()=>{
- $("searchInput").value="";$("filterMonth").value="";renderTransactions();
+$("clearFilters").addEventListener("click",()=>{$("searchInput").value="";$("filterMonth").value="";renderTransactions();});
+$("exportCsv").addEventListener("click",async()=>{
+ if(!allTransactions.length){alert("ডাউনলোড করার মতো কোনো হিসাব নেই।");return;}
+ if(!window.ExcelJS){alert("Excel লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");return;}
+ const button=$("exportCsv");button.disabled=true;button.textContent="Excel তৈরি হচ্ছে...";
+ try{
+  const workbook=new ExcelJS.Workbook();workbook.creator="AMAR-HISHAB PRO";workbook.title="AMAR-HISHAB PRO হিসাব রিপোর্ট";
+  const sheet=workbook.addWorksheet("হিসাব রিপোর্ট",{views:[{state:"frozen",ySplit:6}]});
+  sheet.columns=[{key:"date",width:16},{key:"type",width:14},{key:"category",width:24},{key:"note",width:34},{key:"amount",width:22}];
+  sheet.mergeCells("A1:E1");const title=sheet.getCell("A1");title.value="AMAR-HISHAB PRO";title.font={name:"Arial",size:20,bold:true,color:{argb:"FFFFFFFF"}};title.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF123D2A"}};title.alignment={vertical:"middle",horizontal:"center"};sheet.getRow(1).height=38;
+  sheet.mergeCells("A2:E2");sheet.getCell("A2").value="ব্যক্তিগত আয়-ব্যয়ের বিস্তারিত রিপোর্ট";sheet.getCell("A2").font={size:12,italic:true,color:{argb:"FF426451"}};sheet.getCell("A2").alignment={horizontal:"center"};
+  sheet.mergeCells("A3:E3");sheet.getCell("A3").value="রিপোর্ট তৈরির তারিখ: "+new Date().toLocaleDateString("en-GB");sheet.getCell("A3").font={size:10,color:{argb:"FF64796D"}};sheet.getCell("A3").alignment={horizontal:"center"};
+  let income=0,expense=0;allTransactions.forEach(({data:t})=>{const n=Number(t.amount)||0;if(t.type==="income")income+=n;else if(t.type==="expense")expense+=n;});
+  [["মোট আয় (৳)",income,"FF168653"],["মোট ব্যয় (৳)",expense,"FFC04A4A"],["ব্যালেন্স (৳)",income-expense,"FF245B91"]].forEach((v,i)=>{const col=1+i*2,label=sheet.getCell(5,col),value=sheet.getCell(5,col+1);label.value=v[0];label.font={bold:true,color:{argb:"FFFFFFFF"}};label.fill={type:"pattern",pattern:"solid",fgColor:{argb:v[2]}};label.alignment={horizontal:"center"};value.value=v[1];value.numFmt='"৳" #,##0.00';value.font={bold:true,color:{argb:"FF173B2A"}};value.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF0F6F2"}};value.alignment={horizontal:"center"};});
+  const header=sheet.getRow(7);header.values=["তারিখ","ধরন","খাত","বিবরণ","টাকার পরিমাণ (৳)"];header.height=26;header.eachCell(cell=>{cell.font={bold:true,color:{argb:"FFFFFFFF"}};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF176B45"}};cell.alignment={vertical:"middle",horizontal:"center"};cell.border={bottom:{style:"medium",color:{argb:"FF0D4930"}}};});
+  const sorted=[...allTransactions].sort((a,b)=>String(a.data.date||"").localeCompare(String(b.data.date||"")));
+  sorted.forEach(({data:t},i)=>{const row=sheet.addRow([t.date||"",t.type==="income"?"আয়":"ব্যয়",t.category||"",t.note||"",Number(t.amount)||0]);row.height=22;row.eachCell(cell=>{cell.font={size:10,color:{argb:"FF263B30"}};cell.alignment={vertical:"middle",wrapText:true};cell.border={bottom:{style:"hair",color:{argb:"FFD9E5DD"}}};if(i%2===1)cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF3F8F4"}};});row.getCell(1).alignment={horizontal:"center"};row.getCell(2).alignment={horizontal:"center"};row.getCell(5).numFmt='"৳" #,##0.00';row.getCell(5).font={bold:true,color:{argb:t.type==="income"?"FF168653":"FFC04444"}};});
+  sheet.autoFilter={from:"A7",to:"E"+(7+sorted.length)};sheet.pageSetup={orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0};
+  const buffer=await workbook.xlsx.writeBuffer(),blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="AMAR-HISHAB-PRO-Report.xlsx";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(error){console.error(error);alert("Excel রিপোর্ট তৈরি করা যায়নি: "+error.message);}
+ finally{button.disabled=false;button.textContent="⬇️ Professional Excel রিপোর্ট ডাউনলোড";}
 });
-
-$("exportCsv").addEventListener("click",()=>{
- if(!allTransactions.length){
-  alert("ডাউনলোড করার মতো কোনো হিসাব নেই।");
-  return;
- }
- const rows=[["ধরন","টাকার পরিমাণ","খাত","তারিখ","বিবরণ"]];
- allTransactions.forEach(({data:t})=>{
-  rows.push([t.type==="income"?"আয়":"ব্যয়",t.amount,t.category,t.date,t.note||""]);
- });
- const csv="\uFEFF"+rows.map(row=>
-  row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
- ).join("\r\n");
- const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
- const url=URL.createObjectURL(blob);
- const link=document.createElement("a");
- link.href=url;
- link.download="amar-hishab-report.csv";
- document.body.appendChild(link);
- link.click();
- link.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
-
 $("transactions").addEventListener("click",async event=>{
- const editButton=event.target.closest("[data-edit]");
- const deleteButton=event.target.closest("[data-delete]");
- if(editButton){
-  const id=editButton.dataset.edit,t=transactionCache[id];
-  if(!t)return;
-  editingId=id;
-  $("type").value=t.type;$("amount").value=t.amount;
-  $("category").value=t.category;$("date").value=t.date;$("note").value=t.note||"";
-  $("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";
-  $("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";
-  $("cancelEditBtn").classList.remove("hidden");
-  $("saveStatus").textContent="";
-  $("formCard").scrollIntoView({behavior:"smooth"});
- }
- if(deleteButton){
-  const id=deleteButton.dataset.delete;
-  if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;
-  try{
-   await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));
-   if(editingId===id)resetForm();
-   $("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।";
-  }catch(error){alert("মুছতে সমস্যা: "+error.message);}
- }
+ const editButton=event.target.closest("[data-edit]"),deleteButton=event.target.closest("[data-delete]");
+ if(editButton){const id=editButton.dataset.edit,t=transactionCache[id];if(!t)return;editingId=id;$("type").value=t.type;$("amount").value=t.amount;$("category").value=t.category;$("date").value=t.date;$("note").value=t.note||"";$("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";$("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";$("cancelEditBtn").classList.remove("hidden");$("saveStatus").textContent="";$("formCard").scrollIntoView({behavior:"smooth"});}
+ if(deleteButton){const id=deleteButton.dataset.delete;if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;try{await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));if(editingId===id)resetForm();$("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।";}catch(error){alert("মুছতে সমস্যা: "+error.message);}}
 });
-
-function resetForm(){
- editingId=null;$("type").value="income";$("amount").value="";
- $("category").value="";$("date").value=today();$("note").value="";
- $("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";
- $("saveBtn").textContent="হিসাব সংরক্ষণ করুন";
- $("cancelEditBtn").classList.add("hidden");
-}
+function resetForm(){editingId=null;$("type").value="income";$("amount").value="";$("category").value="";$("date").value=today();$("note").value="";$("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";$("saveBtn").textContent="হিসাব সংরক্ষণ করুন";$("cancelEditBtn").classList.add("hidden");}
 $("cancelEditBtn").addEventListener("click",resetForm);
-
 $("saveBtn").addEventListener("click",async()=>{
  if(!currentUser){alert("আগে Google Login করুন।");return;}
- const type=$("type").value,amount=Number($("amount").value);
- const category=$("category").value.trim(),date=$("date").value,note=$("note").value.trim();
- if(!Number.isFinite(amount)||amount<=0){alert("সঠিক টাকার পরিমাণ লিখুন।");return;}
- if(!category||!date){alert("খাতের নাম ও তারিখ লিখুন।");return;}
+ const type=$("type").value,amount=Number($("amount").value),category=$("category").value.trim(),date=$("date").value,note=$("note").value.trim();
+ if(!Number.isFinite(amount)||amount<=0){alert("সঠিক টাকার পরিমাণ লিখুন।");return;}if(!category||!date){alert("খাতের নাম ও তারিখ লিখুন।");return;}
  $("saveBtn").disabled=true;$("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";
- try{
-  const data={type,amount,category,date,note};
-  if(editingId){
-   await updateDoc(doc(db,"users",currentUser.uid,"transactions",editingId),data);
-   $("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!";
-  }else{
-   await addDoc(collection(db,"users",currentUser.uid,"transactions"),{...data,createdAt:serverTimestamp()});
-   $("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!";
-  }
-  resetForm();
- }catch(error){
-  console.error(error);$("saveStatus").textContent="সমস্যা: "+error.message;
- }finally{$("saveBtn").disabled=false;}
+ try{const data={type,amount,category,date,note};if(editingId){await updateDoc(doc(db,"users",currentUser.uid,"transactions",editingId),data);$("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!";}else{await addDoc(collection(db,"users",currentUser.uid,"transactions"),{...data,createdAt:serverTimestamp()});$("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!";}resetForm();}
+ catch(error){console.error(error);$("saveStatus").textContent="সমস্যা: "+error.message;}
+ finally{$("saveBtn").disabled=false;}
 });
 </script>
 </body>
