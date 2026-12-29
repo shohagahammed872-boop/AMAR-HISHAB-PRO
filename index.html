@@ -781,7 +781,7 @@ $("restoreFile").addEventListener("change",async()=>{
     if(!d||!valid(d)){skipped++;continue}
     const ref=record?.id?doc(db,"users",currentUser.uid,name,String(record.id)):doc(collection(db,"users",currentUser.uid,name));
     const existing=await getDoc(ref);if(existing.exists()){skipped++;continue}
-    await setDoc(ref,{...d,createdAt:d.createdAt||serverTimestamp()});added++;
+    await setDoc(ref,{...d,createdAt:serverTimestamp()});added++;
    }
   }
   await restoreCollection("accounts",data.accounts,a=>typeof a.name==="string"&&a.name.trim()&&Number.isFinite(Number(a.openingBalance))&&Number(a.openingBalance)>=0);
