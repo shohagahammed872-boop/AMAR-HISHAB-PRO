@@ -1,4 +1,4 @@
-const CACHE_NAME = "amar-hishab-pro-v36";
+const CACHE_NAME = "amar-hishab-pro-v37";
 const APP_SHELL = [
   "./",
   "./index.html",
