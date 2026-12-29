@@ -73,10 +73,24 @@ footer{text-align:center;color:#9aa79f;font-size:10px;padding:25px 10px}
 body[data-theme="dark"] .login-panel{background:linear-gradient(150deg,#1c3026fa,#17271ff5);border-color:#ffffff1b;color:#e5eee8}body[data-theme="dark"] .login-panel h1{color:#e8f3ec}body[data-theme="dark"] .login-lead,body[data-theme="dark"] #loginStatus{color:#a5b8ab}body[data-theme="dark"] .login-feature-row span{background:#263e30;border-color:#365343;color:#c1ddca}body[data-theme="dark"] .login-divider span,body[data-theme="dark"] .login-footer{border-color:#304538}body[data-theme="dark"] .login-guest{background:#24392e!important;border-color:#365343!important;color:#cce8d7!important}
 
 .login-brand-mark{width:84px;height:84px;border-radius:50%;overflow:hidden;border:3px solid #c8f5d9;background:#0c895b;transform:none}.login-brand-mark img{width:100%;height:100%;display:block;object-fit:contain;border-radius:inherit}.login-brand-mark{border-radius:19px!important;border:1px solid #d8b66b!important;box-shadow:0 8px 22px #0003!important;transform:none!important;animation:none!important}
+
+/* Signature watermark + refined motion */
+.login-watermark{position:absolute;z-index:0;left:50%;top:50%;width:min(570px,118vw);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none;opacity:.19;filter:blur(2.2px);animation:signatureBreathe 8s ease-in-out infinite}
+.login-watermark img{width:100%;height:100%;object-fit:contain;display:block}
+.login-panel{background:linear-gradient(150deg,#ffffffed,#f6fbf8e8);box-shadow:0 35px 100px #0008,0 0 0 1px #ffffff22,0 0 55px #c6f2d21c;animation:loginPanelIn .95s cubic-bezier(.2,.8,.2,1) both}
+.login-brand-mark{animation:loginMarkFloat 5s ease-in-out infinite!important}
+.login-google,.login-guest{transition:transform .24s ease,box-shadow .24s ease,filter .24s ease!important}
+.login-google:active,.login-guest:active{transform:translateY(1px) scale(.985)!important}
+.login-google:hover{box-shadow:0 13px 28px #087a5050!important;filter:brightness(1.04)}
+@keyframes signatureBreathe{0%,100%{opacity:.14;transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}50%{opacity:.23;transform:translate(-50%,-50%) scale(1.04) rotate(2deg)}}
+@media(max-width:480px){.login-watermark{width:min(440px,125vw);opacity:.16}}
+@media(prefers-reduced-motion:reduce){.login-watermark{animation:none!important;opacity:.17}}
+
 </style>
 </head>
 <body>
 <section id="loginBox" class="login-stage">
+ <div class="login-watermark" aria-hidden="true"><img src="./signature-logo.svg" alt=""></div>
  <div class="login-glow login-glow-a"></div><div class="login-glow login-glow-b"></div>
  <div class="login-panel">
   <div class="login-brand-wrap"><div class="login-brand-mark"><img src="./signature-logo.svg" alt="SA AH signature logo"></div></div>
