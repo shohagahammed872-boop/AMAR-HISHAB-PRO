@@ -236,6 +236,56 @@ body[data-theme="dark"] .auth-boot-caption{color:#a8c4b2!important}
 body[data-theme="dark"] .auth-boot-track{background:#294536!important}
 @media(prefers-reduced-motion:reduce){.auth-boot,.auth-boot-card,.auth-boot-mark:after,.auth-boot-track span{animation:none!important}}
 
+
+/* Refined typography palette — restrained, semantic colors */
+:root{
+ --type-heading:#174b38;
+ --type-body:#34483d;
+ --type-muted:#78877e;
+ --type-blue:#426f9f;
+ --type-gold:#a87828;
+ --type-violet:#75659a;
+ --type-teal:#287f80;
+}
+body{color:var(--type-body)}
+.page-heading,.welcome-title,.section-title,.card-title,.profile-name,.upgrade-copy h3{color:var(--type-heading)}
+.page-subheading,.welcome-copy,.card-note,.stat-foot,.status,.section-description{color:var(--type-muted)}
+.field label{color:#61786a}
+.stat-top{color:#65796d}
+.transaction-info strong,.tool-tile strong,.sound-row label{color:#304d3d}
+.transaction-info small,.transaction-copy small{color:var(--type-muted)}
+a:not(.floating-support){color:var(--type-blue)}
+.gold,.money-gold{color:var(--type-gold)!important}
+.blue{color:var(--type-blue)!important}
+.green,.money-positive{color:#16815a!important}
+.red,.money-negative{color:#c6535b!important}
+.stat-card:nth-child(1) .stat-top{color:#287b59}
+.stat-card:nth-child(2) .stat-top{color:#b36b55}
+.stat-card:nth-child(3) .stat-top{color:#4d79a6}
+.stat-card:nth-child(4) .stat-top{color:#a47b36}
+.stat-card:nth-child(1) .stat-value{color:#176b4b}
+.stat-card:nth-child(2) .stat-value{color:#b65353}
+.stat-card:nth-child(3) .stat-value{color:#426f9f}
+.stat-card:nth-child(4) .stat-value{color:#a87828}
+.inbox-copy strong{color:var(--type-heading)}
+.inbox-copy em{color:var(--type-muted)}
+body[data-theme="dark"]{
+ --type-heading:#c7ead6;--type-body:#d5e2d9;--type-muted:#9aada2;
+ --type-blue:#91b8e2;--type-gold:#e0bd78;--type-violet:#c0afe4;--type-teal:#8bd2cf;
+}
+body[data-theme="dark"] .page-heading,body[data-theme="dark"] .welcome-title,
+body[data-theme="dark"] .section-title,body[data-theme="dark"] .card-title,
+body[data-theme="dark"] .profile-name,body[data-theme="dark"] .upgrade-copy h3,
+body[data-theme="dark"] .inbox-copy strong{color:var(--type-heading)}
+body[data-theme="dark"] .transaction-info strong,body[data-theme="dark"] .tool-tile strong,
+body[data-theme="dark"] .sound-row label{color:#d1e4d7}
+body[data-theme="dark"] .stat-card:nth-child(1) .stat-value{color:#70c99d}
+body[data-theme="dark"] .stat-card:nth-child(2) .stat-value{color:#e18a8a}
+body[data-theme="dark"] .stat-card:nth-child(3) .stat-value{color:#91b8e2}
+body[data-theme="dark"] .stat-card:nth-child(4) .stat-value{color:#e0bd78}
+body[data-theme="dark"] .green,body[data-theme="dark"] .money-positive{color:#70c99d!important}
+body[data-theme="dark"] .red,body[data-theme="dark"] .money-negative{color:#e18a8a!important}
+
 </style>
 </head>
 <body>
