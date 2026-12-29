@@ -1,9 +1,10 @@
-const CACHE_NAME = "amar-hishab-pro-v12";
+const CACHE_NAME = "amar-hishab-pro-v13";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./signature-logo.svg"
 ];
 
 self.addEventListener("install", event => {
