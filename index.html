@@ -146,6 +146,64 @@ body[data-theme="dark"] .login-panel{background:linear-gradient(150deg,#1c3026fa
 
 /* Compact, subtle refresh loader */
 .auth-boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;background:rgba(5,20,14,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#eafff3;font-family:Manrope,"Noto Sans Bengali",Arial,sans-serif;animation:authBootFade .2s ease both}.auth-boot-card{display:flex;flex-direction:column;align-items:center;min-width:190px;padding:17px 23px 15px;border:1px solid #ffffff24;border-radius:17px;background:rgba(8,39,28,.88);box-shadow:0 12px 34px rgba(0,0,0,.16);animation:authBootPop .28s cubic-bezier(.2,.75,.25,1) both}.auth-boot-mark{width:38px;height:38px;margin-bottom:8px}.auth-boot-mark img{width:100%;height:100%;object-fit:contain;animation:authBootPulse 1.8s ease-in-out infinite}.auth-boot-name{font-size:11px;font-weight:800;letter-spacing:1px}.auth-boot-caption{font-size:10px;opacity:.72;margin-top:3px}.auth-boot-track{width:76px;height:2px;margin-top:11px;overflow:hidden;border-radius:8px;background:#ffffff20}.auth-boot-track span{display:block;width:35%;height:100%;border-radius:8px;background:#8fe0b4;animation:authBootProgress 1.15s ease-in-out infinite alternate}@keyframes authBootPulse{0%,100%{opacity:.78;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}@keyframes authBootProgress{from{transform:translateX(-5%)}to{transform:translateX(190%)}}@keyframes authBootFade{from{opacity:0}to{opacity:1}}@keyframes authBootPop{from{opacity:0;transform:translateY(5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.auth-boot,.auth-boot *{animation:none!important;transition:none!important}}
+
+/* Premium visual polish + motion system */
+:root{--ease-out:cubic-bezier(.22,.8,.22,1);--ease-spring:cubic-bezier(.2,1.35,.4,1);--glow:0 12px 34px rgba(10,125,78,.13)}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,.card,.stat-card,.nav-btn,.tool-tile,.transaction-item,.top-date,.sync-indicator{ -webkit-tap-highlight-color:transparent}
+.card,.stat-card,.dashboard-hero,.summary-panel,.tool-tile{transform:translateZ(0)}
+.card,.stat-card{transition:transform .32s var(--ease-out),box-shadow .32s var(--ease-out),border-color .32s ease}
+.card:hover,.stat-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(18,65,42,.11);border-color:#cfe6d8}
+.stat-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#19b879,#8ce2b5);opacity:0;transition:opacity .25s}
+.stat-card:hover:before{opacity:1}
+.stat-icon{transition:transform .35s var(--ease-spring),box-shadow .3s}
+.stat-card:hover .stat-icon{transform:translateY(-2px) rotate(-5deg) scale(1.08);box-shadow:0 7px 16px #0b8b5620}
+.primary-btn,.soft-btn,.danger-btn,.mobile-menu{transition:transform .22s var(--ease-out),box-shadow .22s,filter .22s,background .22s}
+.primary-btn:hover,.soft-btn:hover,.danger-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px #0b75451f}
+.primary-btn:active,.soft-btn:active,.danger-btn:active,.nav-btn:active{transform:scale(.97)}
+.nav-btn{position:relative;overflow:hidden;transition:background .28s,color .28s,transform .28s var(--ease-out),box-shadow .28s}
+.nav-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff20 48%,transparent 70%);transform:translateX(-130%);transition:transform .55s}
+.nav-btn:hover:after{transform:translateX(130%)}
+.nav-btn.active{transform:translateX(2px);box-shadow:0 8px 20px #0003,inset 0 1px #ffffff30}
+.nav-btn .nav-icon{display:inline-grid;place-items:center;transition:transform .35s var(--ease-spring);transform-origin:center}
+.nav-btn.active .nav-icon{transform:scale(1.14) translateY(-1px)}
+.topbar{transition:box-shadow .3s,background .3s}
+.card-head{position:relative}
+.dashboard-hero{animation:heroReveal .75s var(--ease-out) both}
+.dashboard-hero:after{content:"";position:absolute;inset:-80% -30%;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff12 50%,transparent 58%);transform:translateX(-55%) rotate(8deg);animation:heroShine 8s ease-in-out infinite}
+.dashboard-hero-copy,.dashboard-hero>*{position:relative;z-index:2}
+.page.active{animation:pageEnter .42s var(--ease-out) both}
+.page.active .card,.page.active .stat-card,.page.active .tool-tile{animation:cardEnter .48s var(--ease-out) both}
+.page.active .card:nth-child(2),.page.active .stat-card:nth-child(2),.page.active .tool-tile:nth-child(2){animation-delay:.045s}
+.page.active .card:nth-child(3),.page.active .stat-card:nth-child(3),.page.active .tool-tile:nth-child(3){animation-delay:.09s}
+.page.active .card:nth-child(4),.page.active .stat-card:nth-child(4){animation-delay:.13s}
+.transaction-item{transition:background .2s,transform .2s;padding-left:8px;padding-right:8px;border-radius:10px}
+.transaction-item:hover{background:#f4faf6;transform:translateX(3px)}
+.field input,.field select,.search-input,.filter-input{transition:border-color .2s,box-shadow .2s,background .2s}
+.field input:focus,.field select:focus,.search-input:focus,.filter-input:focus{background:#fff;box-shadow:0 0 0 4px #159a641c,0 5px 14px #159a640d}
+.progress>div{position:relative;overflow:hidden;transition:width .7s var(--ease-out)}
+.progress>div:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#ffffff55 50%,transparent 80%);transform:translateX(-100%);animation:progressShine 2.4s ease-in-out infinite}
+#inboxBadge{animation:badgePulse 2.2s ease-in-out infinite}
+#inboxBell{transition:transform .25s var(--ease-spring),box-shadow .25s}
+#inboxBell:hover{transform:translateY(-2px) rotate(-8deg);box-shadow:0 8px 18px #087a5022}
+#inboxBell:active{transform:scale(.92)}
+.empty{animation:softAppear .45s ease both}
+.modal,.popup,.toast{animation:popIn .3s var(--ease-out) both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroReveal{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroShine{0%,55%{transform:translateX(-65%) rotate(8deg)}85%,100%{transform:translateX(65%) rotate(8deg)}}
+@keyframes progressShine{0%,35%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 #e34c5b40}50%{box-shadow:0 0 0 5px #e34c5b00}}
+@keyframes softAppear{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+body[data-theme="dark"] .card:hover,body[data-theme="dark"] .stat-card:hover{border-color:#315b46;box-shadow:0 18px 42px #0005}
+body[data-theme="dark"] .transaction-item:hover{background:#1c3026}
+body[data-theme="dark"] .field input:focus,body[data-theme="dark"] .field select:focus,body[data-theme="dark"] .search-input:focus,body[data-theme="dark"] .filter-input:focus{background:#17291f}
+@media(hover:none){.card:hover,.stat-card:hover{transform:none;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
