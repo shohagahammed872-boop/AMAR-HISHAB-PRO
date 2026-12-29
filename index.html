@@ -4,38 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07140e">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>AMAR-HISHAB PRO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07140e;color:#f4fff8;font-family:Arial,sans-serif;padding:18px}.container{max-width:650px;margin:auto}
+*{box-sizing:border-box}body{margin:0;background:#07140e;color:#f4fff8;font-family:Arial,sans-serif;padding:18px}.container{max-width:700px;margin:auto}
 header{padding:18px 4px 22px;border-bottom:1px solid #254b36}.logo{font-size:25px;font-weight:800;color:#46e69a}.subtitle,.muted{color:#91aa9b;font-size:13px}.subtitle{margin-top:7px}
 .card{background:#102319;border:1px solid #254b36;border-radius:18px;padding:18px;margin:17px 0}h2,h3{margin-top:0}
 input,select{width:100%;padding:14px;margin:8px 0;background:#08180f;border:1px solid #315540;border-radius:11px;color:white;font-size:15px}
-button{width:100%;padding:14px;margin-top:10px;background:#19a96a;color:white;border:0;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}.secondary{background:#254535}.danger{background:#9b3030}.smallbtn{width:auto;padding:8px 12px;font-size:12px;margin:8px 4px 0 0}
+button{width:100%;padding:14px;margin-top:10px;background:#19a96a;color:white;border:0;border-radius:11px;font-size:15px;font-weight:bold;cursor:pointer;transition:filter .15s,transform .15s}button:active{transform:scale(.985)}button:disabled{opacity:.5}.secondary{background:#254535}.danger{background:#9b3030}.smallbtn{width:auto;padding:8px 12px;font-size:12px;margin:8px 4px 0 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#102b1d;padding:17px;border-radius:15px;border:1px solid #254b36}.stat small{color:#a4c4b1}.stat strong{display:block;font-size:21px;margin-top:10px}.green{color:#48e39a}.red{color:#ff8585}.balance{border-color:#278b59}
 .item{padding:14px 0;border-bottom:1px solid #294b36;display:flex;justify-content:space-between;gap:10px}.item:last-child{border:0}.item strong{font-size:14px}.item small{display:block;color:#9bb6a5;margin-top:6px}.amount{font-weight:bold;white-space:nowrap}.empty{text-align:center;color:#91aa9b;padding:20px 5px}.hidden{display:none!important}.status{font-size:13px;color:#a4c4b1;margin-top:10px}footer{text-align:center;color:#718c7c;font-size:12px;padding:20px}.actions{display:flex;gap:5px;flex-wrap:wrap}
-.chart-wrap{position:relative;height:260px;margin-top:14px}.budget-row{display:flex;gap:8px;align-items:center}.budget-row input{flex:1;min-width:0}.budget-row button{width:auto;white-space:nowrap;margin:8px 0}.progress{height:12px;background:#243b2e;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:#35d58a;transition:width .25s}.tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-buttons button{margin-top:8px}@media(max-width:420px){.budget-row{display:block}.budget-row button{width:100%}.tool-buttons{grid-template-columns:1fr}}
+.chart-wrap{position:relative;height:260px;margin-top:14px}.budget-row{display:flex;gap:8px;align-items:center}.budget-row input{flex:1;min-width:0}.budget-row button{width:auto;white-space:nowrap;margin:8px 0}.progress{height:12px;background:#243b2e;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;width:0;background:#35d58a;transition:width .25s}.tool-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool-buttons button{margin-top:8px}
+.sound-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.sound-row label{color:#cce5d5;font-size:14px}.sound-row input[type=checkbox]{width:20px;height:20px;accent-color:#35d58a}.sound-row input[type=range]{flex:1;min-width:130px;accent-color:#35d58a;margin:0}.sound-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:30px;background:#173b29;color:#a9e8c3;font-size:12px}
+@media(max-width:480px){body{padding:10px}.budget-row{display:block}.budget-row button{width:100%}.tool-buttons{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:18px}}
+@media print{body{background:white;color:black}}
 </style>
 </head>
 <body><div class="container">
-<header><div class="logo">AMAR-HISHAB PRO</div><div class="subtitle">Your Smart Personal Finance Manager</div></header>
-<section class="card" id="loginBox"><h2>স্বাগতম! 👋</h2><p class="muted">আপনার ব্যক্তিগত হিসাব নিরাপদে পরিচালনা করুন।</p><button id="loginBtn">🌐 Google দিয়ে Login</button><div class="status" id="loginStatus">Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</div></section>
+<header><div class="logo">💚 AMAR-HISHAB PRO</div><div class="subtitle">✨ Your Smart Personal Finance Manager</div></header>
+<section class="card" id="loginBox"><h2>👋 স্বাগতম!</h2><p class="muted">🔐 আপনার ব্যক্তিগত হিসাব নিরাপদে পরিচালনা করুন।</p><button id="loginBtn">🌐 Google দিয়ে Login</button><div class="status" id="loginStatus">Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন।</div></section>
 <main id="app" class="hidden">
-<section class="card"><div id="welcome">আমার হিসাব</div><div class="muted" id="userEmail"></div><button class="secondary" id="logoutBtn">Logout</button></section>
-<section class="stats"><div class="stat"><small>মোট আয়</small><strong class="green" id="income">৳ ০</strong></div><div class="stat"><small>মোট ব্যয়</small><strong class="red" id="expense">৳ ০</strong></div></section>
-<section class="card balance"><small class="muted">বর্তমান ব্যালেন্স</small><h2 class="green" id="balance">৳ ০</h2></section>
-<section class="card"><h3>📊 মাসিক রিপোর্ট</h3><label class="muted">মাস নির্বাচন করুন</label><input id="reportMonth" type="month"><div class="stats"><div class="stat"><small>এই মাসের আয়</small><strong class="green" id="monthIncome">৳ ০</strong></div><div class="stat"><small>এই মাসের ব্যয়</small><strong class="red" id="monthExpense">৳ ০</strong></div></div><p class="muted">মাসের অবশিষ্ট: <strong id="monthBalance" class="green">৳ ০</strong></p></section>
+<section class="card"><div id="welcome">📒 আমার হিসাব</div><div class="muted" id="userEmail"></div><button class="secondary" id="logoutBtn">🚪 Logout</button><button class="secondary hidden" id="installApp">📱 ফোনে Install করুন</button></section>
+<section class="stats"><div class="stat"><small>💰 মোট আয়</small><strong class="green" id="income">৳ ০</strong></div><div class="stat"><small>💸 মোট ব্যয়</small><strong class="red" id="expense">৳ ০</strong></div></section>
+<section class="card balance"><small class="muted">🏦 বর্তমান ব্যালেন্স</small><h2 class="green" id="balance">৳ ০</h2></section>
+<section class="card"><h3>📊 মাসিক রিপোর্ট</h3><label class="muted">📅 মাস নির্বাচন করুন</label><input id="reportMonth" type="month"><div class="stats"><div class="stat"><small>💰 এই মাসের আয়</small><strong class="green" id="monthIncome">৳ ০</strong></div><div class="stat"><small>💸 এই মাসের ব্যয়</small><strong class="red" id="monthExpense">৳ ০</strong></div></div><p class="muted">💵 মাসের অবশিষ্ট: <strong id="monthBalance" class="green">৳ ০</strong></p><button id="exportPdf" class="secondary">📄 PDF রিপোর্ট তৈরি করুন</button></section>
 <section class="card"><h3>📈 আয়-ব্যয়ের বিশ্লেষণ</h3><p class="muted">সর্বশেষ ৬ মাসের আয় ও ব্যয়ের তুলনা</p><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div><h3 style="margin-top:24px">🗂️ খাত অনুযায়ী ব্যয়</h3><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></section>
-<section class="card"><h3>🎯 মাসিক বাজেট</h3><p class="muted">বাজেট এই ডিভাইসে সংরক্ষিত থাকবে।</p><div class="budget-row"><input id="budgetAmount" type="number" min="1" step="1" placeholder="মাসিক বাজেট (৳)"><button id="saveBudget">বাজেট সেট করুন</button></div><div id="budgetStatus" class="status">এই মাসের বাজেট সেট করুন।</div><div class="progress"><div id="budgetProgress"></div></div></section>
+<section class="card"><h3>🎯 মাসিক বাজেট</h3><p class="muted">বাজেট এই ডিভাইসে সংরক্ষিত থাকবে।</p><div class="budget-row"><input id="budgetAmount" type="number" min="1" step="1" placeholder="মাসিক বাজেট (৳)"><button id="saveBudget">💾 বাজেট সেট করুন</button></div><div id="budgetStatus" class="status">এই মাসের বাজেট সেট করুন।</div><div class="progress"><div id="budgetProgress"></div></div></section>
+<section class="card"><h3>🔊 সাউন্ড সেটিংস</h3><p class="muted">প্রতিটি কাজের জন্য আলাদা সাউন্ড। চাইলে বন্ধ বা ভলিউম কম-বেশি করতে পারবেন।</p><div class="sound-row"><label for="soundEnabled">🔔 Sound চালু রাখুন</label><input id="soundEnabled" type="checkbox" checked></div><div class="sound-row" style="margin-top:16px"><label for="soundVolume">🔉 Volume</label><input id="soundVolume" type="range" min="0" max="100" value="45"><strong id="volumeLabel">45%</strong></div><div class="sound-row" style="margin-top:14px"><span class="sound-pill" id="soundState">🔊 Sound ON</span><button type="button" class="smallbtn secondary" id="testSound">▶️ সাউন্ড পরীক্ষা</button></div></section>
 <section class="card"><h3>💾 ডেটা ব্যাকআপ</h3><p class="muted">JSON ফাইলে হিসাব ডাউনলোড করুন এবং পরে Restore করুন।</p><div class="tool-buttons"><button id="backupBtn" class="secondary">⬇️ Backup ডাউনলোড</button><button id="restoreBtn" class="secondary">⬆️ Backup Restore</button></div><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><div id="backupStatus" class="status"></div></section>
 <section class="card" id="formCard"><h3 id="formTitle">➕ নতুন হিসাব যোগ করুন</h3>
-<label class="muted">হিসাবের ধরন</label><select id="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select>
-<label class="muted">টাকার পরিমাণ</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন: ৫০০">
-<label class="muted">খাতের নাম</label><input id="category" type="text" placeholder="যেমন: ব্যবসা, বাজার, বেতন">
-<label class="muted">তারিখ</label><input id="date" type="date">
-<label class="muted">বিস্তারিত</label><input id="note" type="text" placeholder="বিস্তারিত লিখুন (ঐচ্ছিক)">
-<button id="saveBtn">হিসাব সংরক্ষণ করুন</button><button id="cancelEditBtn" class="secondary hidden">পরিবর্তন বাতিল করুন</button><div class="status" id="saveStatus"></div></section>
-<section class="card"><h3>🔎 হিসাব খুঁজুন</h3><input id="searchInput" type="search" placeholder="খাত, বিবরণ বা তারিখ লিখুন"><label class="muted">তারিখ অনুযায়ী মাস ফিল্টার</label><input id="filterMonth" type="month"><button id="clearFilters" class="secondary">ফিল্টার পরিষ্কার করুন</button><button id="exportCsv" class="secondary">⬇️ Professional Excel রিপোর্ট ডাউনলোড</button><h3 style="margin-top:20px">📋 সাম্প্রতিক হিসাব</h3><div id="transactions"><div class="empty">হিসাব লোড হচ্ছে...</div></div></section>
-</main><footer>AMAR-HISHAB PRO © 2026</footer></div>
+<label class="muted">🧾 হিসাবের ধরন</label><select id="type"><option value="income">💰 আয়</option><option value="expense">💸 ব্যয়</option></select>
+<label class="muted">💵 টাকার পরিমাণ</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="যেমন: ৫০০">
+<label class="muted">🏷️ খাতের নাম</label><input id="category" type="text" placeholder="যেমন: ব্যবসা, বাজার, বেতন">
+<label class="muted">📅 তারিখ</label><input id="date" type="date">
+<label class="muted">📝 বিস্তারিত</label><input id="note" type="text" placeholder="বিস্তারিত লিখুন (ঐচ্ছিক)">
+<button id="saveBtn">💾 হিসাব সংরক্ষণ করুন</button><button id="cancelEditBtn" class="secondary hidden">↩️ পরিবর্তন বাতিল করুন</button><div class="status" id="saveStatus"></div></section>
+<section class="card"><h3>🔎 হিসাব খুঁজুন</h3><input id="searchInput" type="search" placeholder="খাত, বিবরণ বা তারিখ লিখুন"><label class="muted">📅 তারিখ অনুযায়ী মাস ফিল্টার</label><input id="filterMonth" type="month"><button id="clearFilters" class="secondary">🧹 ফিল্টার পরিষ্কার করুন</button><button id="exportCsv" class="secondary">📊 Professional Excel রিপোর্ট ডাউনলোড</button><h3 style="margin-top:20px">📋 সাম্প্রতিক হিসাব</h3><div id="transactions"><div class="empty">হিসাব লোড হচ্ছে...</div></div></section>
+</main><footer>💚 AMAR-HISHAB PRO © 2026</footer></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script type="module">
@@ -47,13 +53,59 @@ const appFirebase=initializeApp(firebaseConfig),auth=getAuth(appFirebase),db=get
 provider.setCustomParameters({prompt:"select_account"});auth.useDeviceLanguage();
 const $=id=>document.getElementById(id);
 let currentUser=null,unsubscribe=null,editingId=null,transactionCache={},allTransactions=[],monthlyChart=null,categoryChart=null;
+
+/* আলাদা আলাদা Web Audio সাউন্ড — কোনো MP3 ফাইল প্রয়োজন নেই */
+let audioContext=null;
+const soundPrefs={enabled:localStorage.getItem("ahp-sound-enabled")!=="false",volume:Math.max(0,Math.min(100,Number(localStorage.getItem("ahp-sound-volume")??45)))};
+function syncSoundUI(){
+ const enabled=$("soundEnabled"),volume=$("soundVolume");
+ if(enabled)enabled.checked=soundPrefs.enabled;
+ if(volume)volume.value=soundPrefs.volume;
+ if($("volumeLabel"))$("volumeLabel").textContent=soundPrefs.volume+"%";
+ if($("soundState"))$("soundState").textContent=soundPrefs.enabled?"🔊 Sound ON":"🔇 Sound OFF";
+}
+function playTone(frequency,start,duration,wave="sine",gain=0.16){
+ if(!soundPrefs.enabled||soundPrefs.volume<=0)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audioContext=audioContext||new AC();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator(),amp=audioContext.createGain(),now=audioContext.currentTime;
+  osc.type=wave;osc.frequency.setValueAtTime(frequency,now+start);
+  amp.gain.setValueAtTime(0.0001,now+start);
+  amp.gain.exponentialRampToValueAtTime(Math.max(0.0001,gain*soundPrefs.volume/100),now+start+0.015);
+  amp.gain.exponentialRampToValueAtTime(0.0001,now+start+duration);
+  osc.connect(amp);amp.connect(audioContext.destination);osc.start(now+start);osc.stop(now+start+duration+0.03);
+ }catch(e){console.debug("Audio unavailable",e)}
+}
+function playSound(kind){
+ if(!soundPrefs.enabled)return;
+ const patterns={
+  income:()=>{playTone(880,0,.13,"sine",.2);playTone(1175,.12,.18,"sine",.18)},
+  expense:()=>{playTone(520,0,.12,"triangle",.13);playTone(390,.1,.16,"triangle",.11)},
+  edit:()=>{playTone(660,0,.11,"sine",.15);playTone(880,.12,.16,"sine",.15)},
+  delete:()=>{playTone(420,0,.16,"square",.08);playTone(300,.17,.22,"triangle",.1)},
+  login:()=>{playTone(523,0,.13,"sine",.14);playTone(659,.14,.13,"sine",.14);playTone(784,.28,.22,"sine",.16)},
+  logout:()=>{playTone(784,0,.12,"sine",.12);playTone(587,.14,.2,"sine",.12)},
+  budget:()=>{playTone(740,0,.13,"triangle",.16);playTone(740,.22,.13,"triangle",.16);playTone(440,.44,.24,"triangle",.15)},
+  download:()=>{playTone(660,0,.1,"sine",.13);playTone(880,.12,.18,"sine",.15)},
+  restore:()=>{playTone(523,0,.12,"sine",.14);playTone(659,.13,.12,"sine",.14);playTone(1046,.26,.23,"sine",.17)},
+  saveBudget:()=>{playTone(600,0,.12,"sine",.14);playTone(800,.13,.17,"sine",.15)}
+ };
+ (patterns[kind]||patterns.edit)();
+}
+$("soundEnabled").addEventListener("change",e=>{soundPrefs.enabled=e.target.checked;localStorage.setItem("ahp-sound-enabled",String(soundPrefs.enabled));syncSoundUI();if(soundPrefs.enabled)playSound("restore")});
+$("soundVolume").addEventListener("input",e=>{soundPrefs.volume=Number(e.target.value);localStorage.setItem("ahp-sound-volume",String(soundPrefs.volume));syncSoundUI()});
+$("testSound").addEventListener("click",()=>playSound("login"));
+syncSoundUI();
+
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
 function money(v){return "৳ "+Number(v).toLocaleString("en-IN",{maximumFractionDigits:2})}
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("date").value=today();$("reportMonth").value=today().slice(0,7);
 $("loginBtn").addEventListener("click",async()=>{$("loginBtn").disabled=true;$("loginStatus").textContent="Google Login হচ্ছে...";try{await signInWithPopup(auth,provider)}catch(e){console.error(e);$("loginStatus").textContent="Login সমস্যা: "+e.message}finally{$("loginBtn").disabled=false}});
-onAuthStateChanged(auth,user=>{currentUser=user;$("loginBox").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);if(unsubscribe){unsubscribe();unsubscribe=null}if(user){$("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");$("userEmail").textContent=user.email||"";loadTransactions(user.uid)}});
-$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth)}catch(e){alert("Logout সমস্যা: "+e.message)}});
+onAuthStateChanged(auth,user=>{const wasLoggedIn=!!currentUser;currentUser=user;$("loginBox").classList.toggle("hidden",!!user);$("app").classList.toggle("hidden",!user);if(unsubscribe){unsubscribe();unsubscribe=null}if(user){$("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী");$("userEmail").textContent=user.email||"";loadTransactions(user.uid);if(!wasLoggedIn)playSound("login")}});
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);playSound("logout")}catch(e){alert("Logout সমস্যা: "+e.message)}});
 function renderCharts(){
  if(!window.Chart)return;
  const month=$("reportMonth").value,months=[...new Set(allTransactions.map(x=>String(x.data.date||"").slice(0,7)).filter(Boolean))].sort().slice(-6);
@@ -74,15 +126,15 @@ function renderBudget(){
 }
 function renderMonthlyReport(){const month=$("reportMonth").value;let income=0,expense=0;allTransactions.forEach(({data:t})=>{if(!month||!String(t.date||"").startsWith(month))return;const a=Number(t.amount)||0;if(t.type==="income")income+=a;else if(t.type==="expense")expense+=a});$("monthIncome").textContent=money(income);$("monthExpense").textContent=money(expense);$("monthBalance").textContent=money(income-expense);renderCharts();renderBudget()}
 function renderTransactions(){const month=$("filterMonth").value,search=$("searchInput").value.trim().toLowerCase();const filtered=allTransactions.filter(({data:t})=>(!month||String(t.date||"").startsWith(month))&&[t.category,t.note,t.date,t.type].join(" ").toLowerCase().includes(search));let html="";
- filtered.forEach(({id,data:t})=>{const isIncome=t.type==="income";html+=`<div class="item"><div><strong>${escapeHTML(isIncome?"আয়":"ব্যয়")} — ${escapeHTML(t.category)}</strong><small>${escapeHTML(t.date)}</small><small>${escapeHTML(t.note)}</small><div class="actions"><button class="smallbtn secondary" data-edit="${id}">✏️ Edit</button><button class="smallbtn danger" data-delete="${id}">🗑️ Delete</button></div></div><div class="amount ${isIncome?"green":"red"}">${isIncome?"+":"-"}${money(Number(t.amount)||0)}</div></div>`});
- $("transactions").innerHTML=html||'<div class="empty">এই ফিল্টারে কোনো হিসাব পাওয়া যায়নি।</div>'}
+ filtered.forEach(({id,data:t})=>{const isIncome=t.type==="income";html+=`<div class="item"><div><strong>${escapeHTML(isIncome?"💰 আয়":"💸 ব্যয়")} — ${escapeHTML(t.category)}</strong><small>📅 ${escapeHTML(t.date)}</small><small>📝 ${escapeHTML(t.note)}</small><div class="actions"><button class="smallbtn secondary" data-edit="${id}">✏️ Edit</button><button class="smallbtn danger" data-delete="${id}">🗑️ Delete</button></div></div><div class="amount ${isIncome?"green":"red"}">${isIncome?"+":"-"}${money(Number(t.amount)||0)}</div></div>`});
+ $("transactions").innerHTML=html||'<div class="empty">📭 এই ফিল্টারে কোনো হিসাব পাওয়া যায়নি।</div>'}
 function loadTransactions(uid){const ref=collection(db,"users",uid,"transactions"),q=query(ref,orderBy("createdAt","desc"));unsubscribe=onSnapshot(q,snap=>{let ti=0,te=0;transactionCache={};allTransactions=[];snap.forEach(item=>{const t=item.data();transactionCache[item.id]=t;allTransactions.push({id:item.id,data:t});const a=Number(t.amount)||0;if(t.type==="income")ti+=a;else if(t.type==="expense")te+=a});$("income").textContent=money(ti);$("expense").textContent=money(te);$("balance").textContent=money(ti-te);renderMonthlyReport();renderTransactions()},e=>{$("transactions").innerHTML='<div class="empty">ডেটা লোড হয়নি: '+escapeHTML(e.message)+'</div>'})}
 $("searchInput").addEventListener("input",renderTransactions);$("filterMonth").addEventListener("input",renderTransactions);$("reportMonth").addEventListener("input",renderMonthlyReport);
 $("clearFilters").addEventListener("click",()=>{$("searchInput").value="";$("filterMonth").value="";renderTransactions()});
-$("saveBudget").addEventListener("click",()=>{if(!currentUser)return;const amount=Number($("budgetAmount").value);if(!Number.isFinite(amount)||amount<=0){alert("সঠিক বাজেটের পরিমাণ লিখুন।");return}const month=$("reportMonth").value||today().slice(0,7);localStorage.setItem("ahp-budget-"+currentUser.uid+"-"+month,String(amount));renderBudget()});
-$("backupBtn").addEventListener("click",()=>{if(!allTransactions.length){alert("ব্যাকআপ করার মতো কোনো হিসাব নেই।");return}const payload={app:"AMAR-HISHAB-PRO",version:1,exportedAt:new Date().toISOString(),transactions:allTransactions.map(x=>x.data)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AMAR-HISHAB-PRO-Backup.json";a.click();URL.revokeObjectURL(url);$("backupStatus").textContent="ব্যাকআপ ডাউনলোড শুরু হয়েছে।"});
+$("saveBudget").addEventListener("click",()=>{if(!currentUser)return;const amount=Number($("budgetAmount").value);if(!Number.isFinite(amount)||amount<=0){alert("সঠিক বাজেটের পরিমাণ লিখুন।");return}const month=$("reportMonth").value||today().slice(0,7);localStorage.setItem("ahp-budget-"+currentUser.uid+"-"+month,String(amount));renderBudget();playSound("saveBudget")});
+$("backupBtn").addEventListener("click",()=>{if(!allTransactions.length){alert("ব্যাকআপ করার মতো কোনো হিসাব নেই।");return}const payload={app:"AMAR-HISHAB-PRO",version:1,exportedAt:new Date().toISOString(),transactions:allTransactions.map(x=>x.data)};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AMAR-HISHAB-PRO-Backup.json";a.click();URL.revokeObjectURL(url);$("backupStatus").textContent="ব্যাকআপ ডাউনলোড শুরু হয়েছে।";playSound("download")});
 $("restoreBtn").addEventListener("click",()=>$("restoreFile").click());
-$("restoreFile").addEventListener("change",async()=>{const file=$("restoreFile").files&&$("restoreFile").files[0];if(!file||!currentUser)return;try{const data=JSON.parse(await file.text()),items=data.transactions;if(data.app!=="AMAR-HISHAB-PRO"||!Array.isArray(items))throw new Error("সঠিক AMAR-HISHAB PRO backup ফাইল নির্বাচন করুন।");if(!confirm(items.length+"টি হিসাব যোগ করে Restore করবেন? বর্তমান হিসাব মুছে যাবে না।"))return;let count=0;for(const t of items){if(!["income","expense"].includes(t.type)||!Number.isFinite(Number(t.amount))||Number(t.amount)<=0||!t.category||!t.date)continue;await addDoc(collection(db,"users",currentUser.uid,"transactions"),{type:t.type,amount:Number(t.amount),category:String(t.category),date:String(t.date),note:String(t.note||""),createdAt:serverTimestamp()});count++}$("backupStatus").textContent=count+"টি হিসাব Restore হয়েছে।"}catch(e){alert("Restore করা যায়নি: "+e.message)}finally{$("restoreFile").value=""}});
+$("restoreFile").addEventListener("change",async()=>{const file=$("restoreFile").files&&$("restoreFile").files[0];if(!file||!currentUser)return;try{const data=JSON.parse(await file.text()),items=data.transactions;if(data.app!=="AMAR-HISHAB-PRO"||!Array.isArray(items))throw new Error("সঠিক AMAR-HISHAB PRO backup ফাইল নির্বাচন করুন।");if(!confirm(items.length+"টি হিসাব যোগ করে Restore করবেন? বর্তমান হিসাব মুছে যাবে না।"))return;let count=0;for(const t of items){if(!["income","expense"].includes(t.type)||!Number.isFinite(Number(t.amount))||Number(t.amount)<=0||!t.category||!t.date)continue;await addDoc(collection(db,"users",currentUser.uid,"transactions"),{type:t.type,amount:Number(t.amount),category:String(t.category),date:String(t.date),note:String(t.note||""),createdAt:serverTimestamp()});count++}$("backupStatus").textContent=count+"টি হিসাব Restore হয়েছে।";playSound("restore")}catch(e){alert("Restore করা যায়নি: "+e.message)}finally{$("restoreFile").value=""}});
 $("exportCsv").addEventListener("click",async()=>{if(!allTransactions.length){alert("ডাউনলোড করার মতো কোনো হিসাব নেই।");return}if(!window.ExcelJS){alert("Excel লাইব্রেরি লোড হয়নি। ইন্টারনেট পরীক্ষা করুন।");return}const button=$("exportCsv");button.disabled=true;button.textContent="Excel তৈরি হচ্ছে...";try{
  const wb=new ExcelJS.Workbook();wb.creator="AMAR-HISHAB PRO";wb.title="AMAR-HISHAB PRO হিসাব রিপোর্ট";const sh=wb.addWorksheet("হিসাব রিপোর্ট",{views:[{state:"frozen",ySplit:6}]});
  sh.columns=[{key:"date",width:16},{key:"type",width:14},{key:"category",width:24},{key:"note",width:34},{key:"amount",width:22}];
@@ -94,10 +146,24 @@ $("exportCsv").addEventListener("click",async()=>{if(!allTransactions.length){al
  const h=sh.getRow(7);h.values=["তারিখ","ধরন","খাত","বিবরণ","টাকার পরিমাণ (৳)"];h.height=26;h.eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF176B45"}};c.alignment={horizontal:"center"}});
  const sorted=[...allTransactions].sort((a,b)=>String(a.data.date||"").localeCompare(String(b.data.date||"")));sorted.forEach(({data:t},i)=>{const r=sh.addRow([t.date||"",t.type==="income"?"আয়":"ব্যয়",t.category||"",t.note||"",Number(t.amount)||0]);r.eachCell(c=>{c.alignment={vertical:"middle",wrapText:true};if(i%2)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFF3F8F4"}}});r.getCell(5).numFmt='"৳" #,##0.00'});
  sh.autoFilter={from:"A7",to:"E"+(7+sorted.length)};sh.pageSetup={orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0};
- const buf=await wb.xlsx.writeBuffer(),blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AMAR-HISHAB-PRO-Report.xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)
- }catch(e){console.error(e);alert("Excel রিপোর্ট তৈরি করা যায়নি: "+e.message)}finally{button.disabled=false;button.textContent="⬇️ Professional Excel রিপোর্ট ডাউনলোড"}});
-function resetForm(){editingId=null;$("type").value="income";$("amount").value="";$("category").value="";$("date").value=today();$("note").value="";$("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";$("saveBtn").textContent="হিসাব সংরক্ষণ করুন";$("cancelEditBtn").classList.add("hidden")}
+ const buf=await wb.xlsx.writeBuffer(),blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="AMAR-HISHAB-PRO-Report.xlsx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);playSound("download")
+ }catch(e){console.error(e);alert("Excel রিপোর্ট তৈরি করা যায়নি: "+e.message)}finally{button.disabled=false;button.textContent="📊 Professional Excel রিপোর্ট ডাউনলোড"}});
+$("exportPdf").addEventListener("click",()=>{
+ const month=$("reportMonth").value,rows=allTransactions.filter(({data:t})=>!month||String(t.date||"").startsWith(month));
+ if(!rows.length){alert("এই মাসে PDF করার মতো কোনো হিসাব নেই।");return}
+ const income=rows.filter(x=>x.data.type==="income").reduce((s,x)=>s+(Number(x.data.amount)||0),0),expense=rows.filter(x=>x.data.type==="expense").reduce((s,x)=>s+(Number(x.data.amount)||0),0);
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const body=rows.map(({data:t})=>`<tr><td>${esc(t.date)}</td><td>${t.type==="income"?"আয়":"ব্যয়"}</td><td>${esc(t.category)}</td><td>${esc(t.note||"")}</td><td>${Number(t.amount||0).toLocaleString("en-IN")}</td></tr>`).join("");
+ const w=window.open("","_blank");if(!w){alert("Popup বন্ধ আছে। Browser settings থেকে popup allow করে আবার চেষ্টা করুন।");return}
+ w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>AMAR-HISHAB PRO রিপোর্ট</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#17251c}h1{text-align:center;color:#176b45}.summary{display:flex;gap:16px;justify-content:space-around;margin:20px 0;padding:14px;background:#eef7f0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bbb;padding:8px;text-align:left}th{background:#176b45;color:white}</style></head><body><h1>💚 AMAR-HISHAB PRO</h1><p style="text-align:center">মাসিক হিসাব রিপোর্ট: ${esc(month||"সকল মাস")}</p><div class="summary"><b>মোট আয়: ৳ ${income.toLocaleString("en-IN")}</b><b>মোট ব্যয়: ৳ ${expense.toLocaleString("en-IN")}</b><b>ব্যালেন্স: ৳ ${(income-expense).toLocaleString("en-IN")}</b></div><table><thead><tr><th>তারিখ</th><th>ধরন</th><th>খাত</th><th>বিবরণ</th><th>টাকা (৳)</th></tr></thead><tbody>${body}</tbody></table><p>তৈরির তারিখ: ${new Date().toLocaleDateString("en-GB")}</p><script>window.onload=()=>window.print();</scr`+`ipt></body></html>`);
+ w.document.close();playSound("download");
+});
+function resetForm(){editingId=null;$("type").value="income";$("amount").value="";$("category").value="";$("date").value=today();$("note").value="";$("formTitle").textContent="➕ নতুন হিসাব যোগ করুন";$("saveBtn").textContent="💾 হিসাব সংরক্ষণ করুন";$("cancelEditBtn").classList.add("hidden")}
 $("cancelEditBtn").addEventListener("click",resetForm);
-$("transactions").addEventListener("click",async e=>{const eb=e.target.closest("[data-edit]"),dbtn=e.target.closest("[data-delete]");if(eb){const id=eb.dataset.edit,t=transactionCache[id];if(!t)return;editingId=id;$("type").value=t.type;$("amount").value=t.amount;$("category").value=t.category;$("date").value=t.date;$("note").value=t.note||"";$("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";$("saveBtn").textContent="পরিবর্তন সংরক্ষণ করুন";$("cancelEditBtn").classList.remove("hidden");$("saveStatus").textContent="";$("formCard").scrollIntoView({behavior:"smooth"})}if(dbtn){const id=dbtn.dataset.delete;if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;try{await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));if(editingId===id)resetForm();$("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।"}catch(e){alert("মুছতে সমস্যা: "+e.message)}}});
-$("saveBtn").addEventListener("click",async()=>{if(!currentUser){alert("আগে Google Login করুন।");return}const type=$("type").value,amount=Number($("amount").value),category=$("category").value.trim(),date=$("date").value,note=$("note").value.trim();if(!Number.isFinite(amount)||amount<=0){alert("সঠিক টাকার পরিমাণ লিখুন।");return}if(!category||!date){alert("খাতের নাম ও তারিখ লিখুন।");return}$("saveBtn").disabled=true;$("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";try{const data={type,amount,category,date,note};if(editingId){await updateDoc(doc(db,"users",currentUser.uid,"transactions",editingId),data);$("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!"}else{await addDoc(collection(db,"users",currentUser.uid,"transactions"),{...data,createdAt:serverTimestamp()});$("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!"}resetForm()}catch(e){console.error(e);$("saveStatus").textContent="সমস্যা: "+e.message}finally{$("saveBtn").disabled=false}});
+$("transactions").addEventListener("click",async e=>{const eb=e.target.closest("[data-edit]"),dbtn=e.target.closest("[data-delete]");if(eb){const id=eb.dataset.edit,t=transactionCache[id];if(!t)return;editingId=id;$("type").value=t.type;$("amount").value=t.amount;$("category").value=t.category;$("date").value=t.date;$("note").value=t.note||"";$("formTitle").textContent="✏️ হিসাব সম্পাদনা করুন";$("saveBtn").textContent="💾 পরিবর্তন সংরক্ষণ করুন";$("cancelEditBtn").classList.remove("hidden");$("saveStatus").textContent="";$("formCard").scrollIntoView({behavior:"smooth"})}if(dbtn){const id=dbtn.dataset.delete;if(!confirm("এই হিসাবটি কি মুছে ফেলতে চান?"))return;try{await deleteDoc(doc(db,"users",currentUser.uid,"transactions",id));if(editingId===id)resetForm();$("saveStatus").textContent="হিসাব মুছে ফেলা হয়েছে।";playSound("delete")}catch(e){alert("মুছতে সমস্যা: "+e.message)}}});
+$("saveBtn").addEventListener("click",async()=>{if(!currentUser){alert("আগে Google Login করুন।");return}const type=$("type").value,amount=Number($("amount").value),category=$("category").value.trim(),date=$("date").value,note=$("note").value.trim();if(!Number.isFinite(amount)||amount<=0){alert("সঠিক টাকার পরিমাণ লিখুন।");return}if(!category||!date){alert("খাতের নাম ও তারিখ লিখুন।");return}$("saveBtn").disabled=true;$("saveStatus").textContent="সংরক্ষণ করা হচ্ছে...";try{const data={type,amount,category,date,note};if(editingId){await updateDoc(doc(db,"users",currentUser.uid,"transactions",editingId),data);$("saveStatus").textContent="হিসাব পরিবর্তন সফল হয়েছে!";playSound("edit")}else{await addDoc(collection(db,"users",currentUser.uid,"transactions"),{...data,createdAt:serverTimestamp()});$("saveStatus").textContent="নতুন হিসাব সংরক্ষিত হয়েছে!";playSound(type==="income"?"income":"expense")}resetForm()}catch(e){console.error(e);$("saveStatus").textContent="সমস্যা: "+e.message}finally{$("saveBtn").disabled=false}});
+let installPromptEvent=null;
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPromptEvent=event;$("installApp").classList.remove("hidden")});
+$("installApp").addEventListener("click",async()=>{if(!installPromptEvent){alert("Chrome-এর ⋮ মেনু থেকে Add to Home screen নির্বাচন করুন।");return}installPromptEvent.prompt();await installPromptEvent.userChoice;installPromptEvent=null;$("installApp").classList.add("hidden")});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker:",e)))}
 </script></body></html>
