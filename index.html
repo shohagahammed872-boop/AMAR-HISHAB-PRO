@@ -751,15 +751,24 @@ function renderDashboardInsights(month){
  $("healthScore").textContent=String(score);$("healthLabel").textContent=label;$("healthNote").textContent=note;$("healthRing").style.background="conic-gradient(var(--green) "+(score*3.6)+"deg,#e6eee9 0deg)";$("healthTrackFill").style.width=score+"%";
  const delta=(a,b)=>b===0?(a===0?"পরিবর্তন নেই":"আগের মাসে তথ্য নেই"):(a-b>0?"↑ ":a-b<0?"↓ ":"=")+Math.abs(Math.round((a-b)/Math.abs(b)*100))+"%";$("compareIncome").textContent=delta(current.income,prev.income);$("compareExpense").textContent=delta(current.expense,prev.expense);$("compareSaving").textContent=delta(saving,prev.income-prev.expense);$("compareNote").textContent=prev.income||prev.expense?"আগের মাসের তুলনায় পরিবর্তন দেখানো হয়েছে।":"আগের মাসে কোনো হিসাব পাওয়া যায়নি।";
  const days=new Date(yy,mm,0).getDate(),first=new Date(yy,mm-1,1).getDay(),daily=Array(days).fill(0);allTransactions.forEach(({data:t})=>{if(t.type==="expense"&&String(t.date||"").startsWith(selected)){const d=Number(String(t.date).slice(8,10));if(d>=1&&d<=days)daily[d-1]+=Number(t.amount)||0}});const max=Math.max(0,...daily),names=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];let html=names.map(n=>"<div class=\"calendar-day weekday\">"+n+"</div>").join("");for(let i=0;i<first;i++)html+="<div class=\"calendar-day empty-day\"></div>";for(let d=1;d<=days;d++){const v=daily[d-1],level=v===0?0:v<=max*.34?1:v<=max*.67?2:3,iso=selected+"-"+String(d).padStart(2,"0");html+="<div class=\"calendar-day "+(level?"level-"+level:"")+(iso===today()?" today":"")+"\" title=\""+d+" তারিখ • খরচ "+money(v)+"\">"+d+"</div>"}$("expenseCalendar").innerHTML=html;$("calendarMonthLabel").textContent=selected;
- const bengFmt=new Intl.DateTimeFormat("bn-BD-u-ca-beng",{day:"numeric",month:"long",year:"numeric"});
+ const bengMonths=["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+ const bnNum=n=>Number(n).toLocaleString("bn-BD");
+ const isLeapYear=y=>(y%4===0&&y%100!==0)||y%400===0;
+ const banglaDate=date=>{
+  const y=date.getFullYear(),startYear=(date>=new Date(y,3,14))?y:y-1;
+  const leap=isLeapYear(startYear+1),lengths=[31,31,31,31,31,30,30,30,30,30,leap?30:29,30];
+  let offset=Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate())-new Date(startYear,3,14))/86400000),month=0;
+  while(month<11&&offset>=lengths[month]){offset-=lengths[month];month++}
+  return {day:offset+1,month:bengMonths[month],year:startYear-593};
+ };
  const bengWeek=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
- const bengParts=date=>{const parts=bengFmt.formatToParts(date);return {day:parts.find(p=>p.type==="day")?.value||"",month:parts.find(p=>p.type==="month")?.value||"",year:parts.find(p=>p.type==="year")?.value||""}};
- const bengFirst=bengParts(new Date(yy,mm-1,1)),bengDays=[];
- for(let d=1;d<=days;d++)bengDays.push(bengParts(new Date(yy,mm-1,d)));
+ const bengDates=Array.from({length:days},(_,i)=>banglaDate(new Date(yy,mm-1,i+1)));
  let bengHtml=bengWeek.map(n=>"<div class=\"calendar-day weekday\">"+n+"</div>").join("");
  for(let i=0;i<first;i++)bengHtml+="<div class=\"calendar-day empty-day\"></div>";
- for(let d=1;d<=days;d++){const v=daily[d-1],level=v===0?0:v<=max*.34?1:v<=max*.67?2:3,iso=selected+"-"+String(d).padStart(2,"0");bengHtml+="<div class=\"calendar-day "+(level?"level-"+level:"")+(iso===today()?" today":"")+"\" title=\""+bengParts(new Date(yy,mm-1,d)).day+" "+bengFirst.month+" • "+money(v)+"\">"+bengDays[d-1].day+"</div>"}
- $("bengaliCalendar").innerHTML=bengHtml;$("bengaliMonthLabel").textContent=bengFirst.month+" "+bengFirst.year;
+ for(let d=1;d<=days;d++){const v=daily[d-1],level=v===0?0:v<=max*.34?1:v<=max*.67?2:3,iso=selected+"-"+String(d).padStart(2,"0"),bd=bengDates[d-1];bengHtml+="<div class=\"calendar-day "+(level?"level-"+level:"")+(iso===today()?" today":"")+"\" title=\""+bd.month+" "+bnNum(bd.day)+", "+bnNum(bd.year)+" বঙ্গাব্দ • খরচ "+money(v)+"\">"+bnNum(bd.day)+"</div>"}
+ $("bengaliCalendar").innerHTML=bengHtml;
+ const monthLabels=[...new Set(bengDates.map(x=>x.month))];
+ $("bengaliMonthLabel").textContent=monthLabels.join(" – ")+" "+bnNum(bengDates[0].year)+" বঙ্গাব্দ";
 }
 function renderMonthlyReport(){const month=$("reportMonth").value;let income=0,expense=0;allTransactions.forEach(({data:t})=>{if(!month||!String(t.date||"").startsWith(month))return;const a=Number(t.amount)||0;if(t.type==="income")income+=a;else if(t.type==="expense")expense+=a});const bal=income-expense;$("monthIncome").textContent=money(income);$("monthExpense").textContent=money(expense);$("monthBalanceReport").textContent=money(bal);$("monthBalance").textContent=money(bal);$("summaryBalance").textContent=money(bal);$("summaryIncome").textContent=money(income);$("summaryExpense").textContent=money(expense);$("summaryMonth").textContent=month||"সকল মাস";renderExpenseForecast(month||today().slice(0,7));renderDashboardInsights(month||today().slice(0,7));renderCharts();renderBudget()}
 function transactionHTML(id,t,compact=false){const inc=t.type==="income",linked=!!t.moneyLedgerId;return `<div class="transaction-item"><div class="transaction-left"><div class="transaction-icon ${inc?"":"expense"}">${inc?"💰":"💸"}</div><div class="transaction-info"><strong>${escapeHTML(t.category||"অন্যান্য")}</strong><small>${escapeHTML(t.date||"")} · ${escapeHTML(t.note|| (inc?"আয়":"ব্যয়"))}${linked?" · ব্যাংক/নগদ লেনদেন থেকে":""}</small></div></div><div class="transaction-right"><div class="transaction-amount ${inc?"green":"red"}">${inc?"+":"-"}${money(Number(t.amount)||0)}</div>${compact?"":`<div class="transaction-actions">${linked?'<span class="mini-action">ব্যাংক/নগদ হিসাব থেকে সম্পাদনা করুন</span>':`<button class="mini-action" data-edit="${id}">✏️ Edit</button><button class="mini-action delete" data-delete="${id}">🗑️ Delete</button>`}</div>`}</div></div>`}
