@@ -286,6 +286,22 @@ body[data-theme="dark"] .stat-card:nth-child(4) .stat-value{color:#e0bd78}
 body[data-theme="dark"] .green,body[data-theme="dark"] .money-positive{color:#70c99d!important}
 body[data-theme="dark"] .red,body[data-theme="dark"] .money-negative{color:#e18a8a!important}
 
+
+/* Clean refresh loader backdrop: plain, distraction-free */
+.auth-boot{
+ background:var(--bg,#f4f7f5)!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+.auth-boot:before,.auth-boot:after{content:none!important;display:none!important}
+.auth-boot-card{box-shadow:0 10px 30px rgba(18,48,32,.08)!important}
+body[data-theme="dark"] .auth-boot{
+ background:#101a15!important;
+}
+body[data-theme="dark"] .auth-boot-card{
+ box-shadow:0 12px 34px rgba(0,0,0,.24)!important;
+}
+
 </style>
 </head>
 <body>
