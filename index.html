@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071510">
+<title>AMAR-HISHAB PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071510;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{padding:15px 0;border-bottom:1px solid #254536}
+h1{color:#45dc91;font-size:25px;margin:5px 0}
+p{color:#a9c5b5}
+.card{background:#10251b;border:1px solid #254536;border-radius:16px;padding:18px;margin:16px 0}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:10px;border:1px solid #345644;background:#0a1b12;color:white;font-size:15px}
+button{background:#19a866;border:0;font-weight:bold;color:white}
+button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#10251b;padding:16px;border-radius:13px}
+.stat strong{display:block;font-size:20px;margin-top:8px}
+.green{color:#45dc91}
+.red{color:#ff7777}
+.item{border-bottom:1px solid #345644;padding:12px 0}
+small{color:#a9c5b5}
+</style>
+</head>
+<body>
+<header>
+<h1>AMAR-HISHAB PRO</h1>
+<p>Smart Money Management</p>
+</header>
+
+<div class="card" id="loginBox">
+<h3>স্বাগতম!</h3>
+<p>আপনার হিসাব পরিচালনা করতে Google দিয়ে লগইন করুন।</p>
+<button id="loginBtn">Google দিয়ে Login</button>
+</div>
+
+<div id="app" hidden>
+<div class="card">
+<h3 id="welcome">আমার হিসাব</h3>
+<button id="logoutBtn">Logout</button>
+</div>
+
+<div class="stats">
+<div class="stat">মোট আয়<strong class="green" id="income">৳ ০</strong></div>
+<div class="stat">মোট ব্যয়<strong class="red" id="expense">৳ ০</strong></div>
+</div>
+
+<div class="card">
+<h3>নতুন হিসাব যোগ করুন</h3>
+<select id="type">
+<option value="income">আয়</option>
+<option value="expense">ব্যয়</option>
+</select>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="টাকার পরিমাণ">
+<input id="category" type="text" placeholder="খাতের নাম">
+<input id="note" type="text" placeholder="বিস্তারিত (ঐচ্ছিক)">
+<button id="saveBtn">হিসাব সংরক্ষণ করুন</button>
+</div>
+
+<div class="card">
+<h3>সাম্প্রতিক হিসাব</h3>
+<div id="transactions">হিসাব লোড হচ্ছে...</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+getAuth, GoogleAuthProvider, signInWithRedirect,
+getRedirectResult, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+getFirestore, collection, addDoc, query, orderBy,
+onSnapshot, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",
+authDomain: "amar-hishab-9fa19.firebaseapp.com",
+projectId: "amar-hishab-9fa19",
+storageBucket: "amar-hishab-9fa19.firebasestorage.app",
+messagingSenderId: "552761035244",
+appId: "1:552761035244:web:f2d0fcdc00b2c7e94d58c9"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+const provider = new GoogleAuthProvider();
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let unsubscribe = null;
+
+$("loginBtn").onclick = async () => {
+try {
+await signInWithRedirect(auth, provider);
+} catch (error) {
+alert("Login সমস্যা: " + error.message);
+}
+};
+
+getRedirectResult(auth).catch(error => {
+alert("Google Login সমস্যা: " + error.message);
+});
+
+onAuthStateChanged(auth, user => {
+currentUser = user;
+$("loginBox").hidden = !!user;
+$("app").hidden = !user;
+
+if (unsubscribe) {
+unsubscribe();
+unsubscribe = null;
+}
+
+if (user) {
+$("welcome").textContent = "স্বাগতম, " + (user.displayName || "ব্যবহারকারী");
+loadTransactions(user.uid);
+}
+});
+
+$("logoutBtn").onclick = () => signOut(auth);
+
+function loadTransactions(uid) {
+const ref = collection(db, "users", uid, "transactions");
+const q = query(ref, orderBy("createdAt", "desc"));
+
+unsubscribe = onSnapshot(q, snapshot => {
+let income = 0, expense = 0;
+let html = "";
+
+snapshot.forEach(doc => {
+const t = doc.data();
+const amount = Number(t.amount) || 0;
+
+if (t.type === "income") income += amount;
+else expense += amount;
+
+html += `<div class="item">
+<strong>${t.type === "income" ? "🟢 আয়" : "🔴 ব্যয়"} — ৳${amount.toLocaleString("en-IN")}</strong>
+<br><small>${escapeHTML(t.category || "")} ${escapeHTML(t.note || "")}</small>
+</div>`;
+});
+
+$("income").textContent = "৳ " + income.toLocaleString("en-IN");
+$("expense").textContent = "৳ " + expense.toLocaleString("en-IN");
+$("transactions").innerHTML = html || "এখনো কোনো হিসাব যোগ করা হয়নি।";
+}, error => {
+$("transactions").textContent =
+"ডেটা লোড হচ্ছে না। নিরাপদ Firestore Rules সেটআপ প্রয়োজন।";
+console.error(error);
+});
+}
+
+function escapeHTML(value) {
+return String(value).replace(/[&<>"']/g, char => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[char]);
+}
+
+$("saveBtn").onclick = async () => {
+if (!currentUser) return alert("আগে Login করুন।");
+
+const amount = Number($("amount").value);
+const category = $("category").value.trim();
+const note = $("note").value.trim();
+
+if (!Number.isFinite(amount) || amount <= 0 || !category) {
+return alert("সঠিক টাকার পরিমাণ ও খাতের নাম দিন।");
+}
+
+$("saveBtn").disabled = true;
+
+try {
+await addDoc(
+collection(db, "users", currentUser.uid, "transactions"),
+{
+type: $("type").value,
+amount,
+category,
+note,
+createdAt: serverTimestamp()
+}
+);
+
+$("amount").value = "";
+$("category").value = "";
+$("note").value = "";
+alert("হিসাব সংরক্ষিত হয়েছে!");
+} catch (error) {
+alert("সংরক্ষণ হয়নি। Security Rules পরীক্ষা করতে হবে।");
+console.error(error);
+} finally {
+$("saveBtn").disabled = false;
+}
+};
+</script>
+</body>
+</html>
