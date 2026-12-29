@@ -227,7 +227,12 @@ import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp,
 const firebaseConfig={apiKey:"AIzaSyDr9aMIQnXa_oFRox2Hl6g3cavGyBKxw10",authDomain:"amar-hishab-9fa19.firebaseapp.com",projectId:"amar-hishab-9fa19",storageBucket:"amar-hishab-9fa19.firebasestorage.app",messagingSenderId:"552761035244",appId:"1:552761035244:web:f2d0fcdc00b2c7e94d58c9"};
 const appFirebase=initializeApp(firebaseConfig),auth=getAuth(appFirebase),db=getFirestore(appFirebase),provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});auth.useDeviceLanguage();
-const $=id=>document.getElementById(id);\nconst themeMedia=window.matchMedia("(prefers-color-scheme: dark)");\nfunction applyTheme(){const pref=localStorage.getItem("ahp-theme")||"system";document.body.dataset.theme=(pref==="dark"||(pref==="system"&&themeMedia.matches))?"dark":"light";if($("themeSelect"))$("themeSelect").value=pref;}\napplyTheme();\n$("themeSelect").addEventListener("change",e=>{localStorage.setItem("ahp-theme",e.target.value);applyTheme();});\nthemeMedia.addEventListener?.("change",()=>{if((localStorage.getItem("ahp-theme")||"system")==="system")applyTheme();});
+const $=id=>document.getElementById(id);
+const themeMedia=window.matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(){const pref=localStorage.getItem("ahp-theme")||"system";document.body.dataset.theme=(pref==="dark"||(pref==="system"&&themeMedia.matches))?"dark":"light";if($("themeSelect"))$("themeSelect").value=pref;}
+applyTheme();
+$("themeSelect").addEventListener("change",e=>{localStorage.setItem("ahp-theme",e.target.value);applyTheme();});
+themeMedia.addEventListener?.("change",()=>{if((localStorage.getItem("ahp-theme")||"system")==="system")applyTheme();});
 let currentUser=null,unsubscribe=null,moneyUnsubscribe=null,editingId=null,transactionCache={},allTransactions=[],moneyEntries=[],monthlyChart=null,reportMonthlyChart=null,categoryChart=null;
 
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
